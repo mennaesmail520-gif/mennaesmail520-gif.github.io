@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="cert-html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate of achievement — Menna Ismail</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e9e4d8">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon-180.png">
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/games/games.css">
+</head>
+<body class="is-cert">
+
+<div class="cert-tools">
+  <span><a href="/games/">&larr; Back to the games</a></span>
+  <span>
+    <button class="gm-btn gm-btn--main" type="button" id="cert-print">Print or save as PDF</button>
+  </span>
+</div>
+
+<div class="cert-sheet">
+  <div class="cert-inner">
+    <span class="cert-corner cert-corner--tl"></span>
+    <span class="cert-corner cert-corner--tr"></span>
+    <span class="cert-corner cert-corner--bl"></span>
+    <span class="cert-corner cert-corner--br"></span>
+
+    <div class="cert-brand">
+      <img src="/assets/logo/mark-96.png" alt="" width="38" height="38" decoding="async">
+      <span>Menna Ismail &middot; English for children</span>
+    </div>
+
+    <p class="cert-eyebrow">Certificate of achievement</p>
+    <h1 class="cert-title">Certificate of Achievement</h1>
+
+    <div class="cert-rule"><i></i><b>&#10022;</b><i></i></div>
+
+    <p class="cert-for">This certificate is presented to</p>
+    <p class="cert-name" id="cert-name">Student name</p>
+
+    <p class="cert-body" id="cert-body">For steady work, a willing heart, and real progress in English.</p>
+    <p class="cert-award" id="cert-award">for excellent work in English</p>
+
+    <div class="cert-stats" id="cert-stats" hidden>
+      <div><b id="st-games">0</b>games played</div>
+      <div><b id="st-words">0</b>words secure</div>
+      <div><b id="st-right">0%</b>answers right</div>
+    </div>
+
+    <div class="cert-sign">
+      <div>
+        <div class="line"></div>
+        <div class="who">Menna Ismail</div>
+        <div class="role">English teacher</div>
+      </div>
+      <div>
+        <div class="line"></div>
+        <div class="who" id="cert-date">&nbsp;</div>
+        <div class="role">Date</div>
+      </div>
+    </div>
+
+    <div class="cert-seal">
+      <span><b>&#10022;</b>Menna<br>Ismail</span>
+    </div>
+  </div>
+</div>
+
+<p class="cert-foot">
+  A4 landscape. In the print dialog choose <b>Save as PDF</b> to keep a copy, or print it for the child.
+</p>
+
+<script src="/games/store.js"></script>
+<script src="/games/curriculum.js"></script>
+<script>
+(function () {
+  'use strict';
+  function q(name) {
+    var m = new RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+  function prettyDate(iso) {
+    if (!iso) return '';
+    var p = iso.split('-');
+    if (p.length !== 3) return iso;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  var sid = q('sid');
+  var award = q('award') || 'for excellent work in English';
+  var note = q('note');
+  var date = q('date');
+  var showStats = q('stats') === '1';
+
+  document.getElementById('cert-award').textContent = award;
+  if (note) document.getElementById('cert-body').textContent = note;
+  document.getElementById('cert-date').textContent = prettyDate(date) || prettyDate(new Date().toISOString().slice(0, 10));
+
+  var st = sid && window.GMStore ? window.GMStore.get(sid) : null;
+  if (st) {
+    document.getElementById('cert-name').textContent = st.name;
+    document.title = 'Certificate — ' + st.name;
+    if (showStats) {
+      var stats = window.GMStore.stats(st.id);
+      document.getElementById('st-games').textContent = stats.sessions;
+      document.getElementById('st-words').textContent = stats.secure;
+      document.getElementById('st-right').textContent = stats.accuracy + '%';
+      document.getElementById('cert-stats').hidden = false;
+    }
+  } else {
+    document.getElementById('cert-name').textContent = 'Student name';
+  }
+
+  document.getElementById('cert-print').addEventListener('click', function () {
+    window.print();
+  });
+})();
+</script>
+</body>
+</html>
