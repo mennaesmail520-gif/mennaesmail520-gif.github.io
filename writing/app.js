@@ -11,6 +11,32 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const uid = () => Math.random().toString(36).slice(2, 9);
 
+/* The list at the end of a paper is not called the same thing in every style: APA says
+   References, MLA says Works Cited, Chicago says Bibliography. The document has always used
+   the style's own label; these keep the workspace's own words in step with it. */
+const refsLabel = () => (STYLES[doc.style] ? STYLES[doc.style].refsLabel : 'References');
+
+const CITE_SHAPE = {
+  apa7: 'In text: (Surname, year). Two authors: (Surname & Surname, year). Three or more: (Surname et al., year). A page goes inside the bracket after the year: (Surname, year, p. 12).',
+  mla9: 'In text: (Surname page), with no comma and no year: (Surname 12). Two authors: (Surname and Surname 12). Three or more: (Surname et al. 12).',
+  chicago: 'In text: a note number at the end of the sentence, not a bracket. The first note to a source is full, the ones after it are short, and the full entry sits in the Bibliography.'
+};
+
+function applyStyleWords() {
+  const st = STYLES[doc.style];
+  if (!st) return;
+  const tab = $('.ws-step[data-step="sources"] .ws-step-t');
+  if (tab) tab.textContent = st.refsLabel;
+  const head = $('[data-panel="sources"] .ws-h');
+  if (head) head.textContent = '4. ' + st.refsLabel;
+  const intro = $('#src-intro');
+  if (intro) intro.textContent = 'One entry per source. In ' + st.full + ' the list they make is called ' + st.refsLabel + '; the entries come out in the order that style wants, and Cite offers them while you write.';
+  const shape = $('#cite-shape');
+  if (shape) shape.textContent = CITE_SHAPE[doc.style] || '';
+  const box = $('#hanging-indent');
+  if (box) box.checked = doc.hangingIndent !== false;
+}
+
 const store = {
   read() {
     try {
@@ -99,6 +125,7 @@ function renderStyleCards() {
     box.appendChild(b);
   }
   $('#style-fine').textContent = STYLES[doc.style].styleNote;
+  applyStyleWords();
 }
 
 /* ---------------- details step ---------------- */
@@ -794,12 +821,41 @@ function hydrate() {
   renderSources();
   renderChecks();
   renderPreview();
+  applyStyleWords();
   setStep(step, true);
 }
 
 /* ---------------- wiring ---------------- */
 function init() {
   $('#ws').hidden = false;
+
+  // The shape of the in-text citation, where she writes.
+  const writeHint = $('[data-panel="write"] .write-hint');
+  if (writeHint && !$('#cite-shape')) {
+    const shape = document.createElement('p');
+    shape.className = 'ws-fine';
+    shape.id = 'cite-shape';
+    writeHint.insertAdjacentElement('afterend', shape);
+  }
+
+  // The hanging indent, with its measurement, applied to every entry at once.
+  const srcPanel = $('[data-panel="sources"]');
+  if (srcPanel && !$('#hanging-indent')) {
+    const intro = srcPanel.querySelector('.ws-p');
+    if (intro && !intro.id) intro.id = 'src-intro';
+    const row = document.createElement('div');
+    row.className = 'ws-fine';
+    row.id = 'indent-row';
+    row.innerHTML = '<label for="hanging-indent" style="display:flex;gap:8px;align-items:flex-start;cursor:pointer">'
+      + '<input type="checkbox" id="hanging-indent" checked style="margin-top:3px">'
+      + '<span><strong>Hanging indent, 0.5 in (1.27 cm).</strong> The first line of every entry sits flush left and the lines under it are indented. One control applies it to every entry at once, and it is in the Word file and the PDF as well as on this page.</span></label>';
+    if (intro) intro.insertAdjacentElement('afterend', row); else srcPanel.prepend(row);
+    row.querySelector('#hanging-indent').addEventListener('change', (e) => {
+      doc.hangingIndent = e.target.checked;
+      touch();
+    });
+  }
+
   hydrate();
   if (!doc.meta.title && !doc.sections.some((s) => (s.paras || []).length)) setStep('style', true);
 

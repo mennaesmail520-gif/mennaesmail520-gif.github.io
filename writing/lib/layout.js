@@ -149,7 +149,7 @@ export function layout(doc) {
   if (sources.length) {
     refBlocks.push(block([{ t: doc.style === 'apa7' ? 'b' : 't', v: st.refsLabel }], { align: 'center', keepNext: true }));
     for (const s of sources) {
-      refBlocks.push(block(referenceRuns(doc.style, s), { hanging: 0.5, kind: 'ref' }));
+      refBlocks.push(block(referenceRuns(doc.style, s), { hanging: doc.hangingIndent === false ? 0 : 0.5, kind: 'ref' }));
     }
   }
   parts.push({ kind: 'refs', label: st.refsLabel, blocks: refBlocks, breakBefore: sources.length > 0 });
