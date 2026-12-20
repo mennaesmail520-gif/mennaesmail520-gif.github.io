@@ -327,13 +327,14 @@ html.cert-html{background:#e9e4d8}
 .cert-corner--tr{top:18px;right:18px;border-left:0;border-bottom:0}
 .cert-corner--bl{bottom:18px;left:18px;border-right:0;border-top:0}
 .cert-corner--br{bottom:18px;right:18px;border-left:0;border-top:0}
-.cert-brand{display:flex;align-items:center;gap:12px;justify-content:center;margin:0 0 6px}
-.cert-brand img{width:38px;height:38px}
-.cert-brand span{font-family:var(--font-text);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:#6b6252}
-.cert-eyebrow{text-align:center;font-family:var(--font-text);font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:#6e55db;margin:14px 0 0}
+.cert-brand{display:flex;align-items:center;gap:11px;justify-content:center;margin:0}
+.cert-brand img{width:34px;height:34px}
+/* The academy is the issuer: its name leads the sheet, her name and role follow. */
+.cert-brand-name{font-family:var(--font-display);font-size:1.12rem;letter-spacing:.26em;text-transform:uppercase;color:#231f18}
+.cert-brand-line{text-align:center;font-family:var(--font-text);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#6b6252;margin:6px 0 0}
 .cert-title{
   text-align:center;font-family:var(--font-display);font-weight:400;
-  font-size:clamp(2rem,5.6vw,3.3rem);letter-spacing:-.02em;line-height:1;margin:8px 0 0;color:#231f18;
+  font-size:clamp(2rem,5.6vw,3.3rem);letter-spacing:-.02em;line-height:1;margin:16px 0 0;color:#231f18;
 }
 .cert-rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:18px 0}
 .cert-rule i{display:block;width:min(150px,22vw);height:1px;background:#cbbf9f}
@@ -385,7 +386,10 @@ html.cert-html{background:#e9e4d8}
   .cert-tools,.cert-foot{display:none}
   .cert-sheet{width:auto;margin:0;box-shadow:none;background:#fff;break-inside:avoid}
   .cert-inner{margin:0;min-height:0;height:194mm;overflow:hidden;border-width:2px;break-inside:avoid;
-    display:flex;flex-direction:column;justify-content:center}
+    display:flex;flex-direction:column;justify-content:center;
+    /* The academy band added a line at the top, so the print padding gives back the
+       room it took: nothing shrinks, the sheet just breathes less at its edges. */
+    padding:38px clamp(26px,5vw,52px)}
   .cert-seal{position:absolute}
 }
 
