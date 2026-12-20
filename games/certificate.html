@@ -1,9 +1,11 @@
 <!DOCTYPE html>
+<!-- The signature face is Great Vibes by TypeSETit, SIL Open Font License 1.1,
+     embedded at /games/fonts/great-vibes-latin.woff2 (no network fetch at print time). -->
 <html lang="en" class="cert-html">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Certificate of achievement — Menna Ismail</title>
+<title>Certificate of Achievement</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#e9e4d8">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -12,11 +14,20 @@
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/games/games.css">
+<style>
+  /* The page itself owns the sheet size, so no stylesheet can be missing or stale
+     when it is printed: no page margin means the browser has no band to put its
+     own header or footer in. */
+  @page{ size:A4 landscape; margin:0 }
+  @page :first{ margin:0 }
+  html,body{ margin:0 }
+  @media print{ html,body{ margin:0; background:#fff } }
+</style>
 </head>
 <body class="is-cert">
 
 <div class="cert-tools">
-  <span><a href="/games/">&larr; Back to the games</a></span>
+  <span class="cert-tools-note">Certificate of Achievement</span>
   <span>
     <button class="gm-btn gm-btn--main" type="button" id="cert-print">Print or save as PDF</button>
   </span>
@@ -31,7 +42,7 @@
 
     <div class="cert-brand">
       <img src="/assets/logo/mark-96.png" alt="" width="38" height="38" decoding="async">
-      <span>Menna Ismail &middot; English for children</span>
+      <span>Menna Ismail &middot; English instructor for children and teenagers</span>
     </div>
 
     <p class="cert-eyebrow">Certificate of achievement</p>
@@ -44,6 +55,7 @@
 
     <p class="cert-body" id="cert-body">For steady work, a willing heart, and real progress in English.</p>
     <p class="cert-award" id="cert-award">for excellent work in English</p>
+    <p class="cert-grammar" id="cert-grammar" hidden></p>
 
     <div class="cert-stats" id="cert-stats" hidden>
       <div><b id="st-games">0</b>games played</div>
@@ -54,8 +66,10 @@
     <div class="cert-sign">
       <div>
         <div class="line"></div>
-        <div class="who">Menna Ismail</div>
-        <div class="role">English teacher</div>
+        <!-- To use a photograph of her real signature, replace the text inside
+             this one element with <img src="/games/signature.png" alt="Menna Ismail"> -->
+        <div class="sign-mark" id="cert-signature">Menna Ismail</div>
+        <div class="role">English instructor</div>
       </div>
       <div>
         <div class="line"></div>
@@ -72,6 +86,7 @@
 
 <p class="cert-foot">
   A4 landscape. In the print dialog choose <b>Save as PDF</b> to keep a copy, or print it for the child.
+  If the dialog shows a <b>Headers and footers</b> option, untick it: that is the only place a web address can come from.
 </p>
 
 <script src="/games/store.js"></script>
@@ -98,19 +113,43 @@
   }
 
   var sid = q('sid');
-  var award = q('award') || 'for excellent work in English';
   var note = q('note');
   var date = q('date');
   var showStats = q('stats') === '1';
+  var st = sid && window.GMStore ? window.GMStore.get(sid) : null;
+
+  /* The award is what the child learned, counted from their own record:
+     words learned and kept, then the grammar of the units they played. */
+  var secure = st ? window.GMStore.secureCount(st) : 0;
+  var met = 0;
+  if (st) {
+    Object.keys(st.items || {}).forEach(function (k) {
+      if (st.items[k] && st.items[k].ok > 0) met++;
+    });
+  }
+  var defaultAward = secure
+    ? 'for learning and keeping ' + secure + ' English word' + (secure === 1 ? '' : 's')
+    : (met ? 'for building a vocabulary of ' + met + ' English word' + (met === 1 ? '' : 's')
+           : 'for excellent work in English');
+  var award = q('award') || defaultAward;
 
   document.getElementById('cert-award').textContent = award;
+
+  var grammar = st ? window.GMStore.grammarWorked(st) : [];
+  if (grammar.length) {
+    var list = grammar.slice(0, 6);
+    var text = list.length === 1 ? list[0]
+      : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
+    var el = document.getElementById('cert-grammar');
+    el.textContent = 'Grammar worked on: ' + text + '.';
+    el.hidden = false;
+  }
   if (note) document.getElementById('cert-body').textContent = note;
   document.getElementById('cert-date').textContent = prettyDate(date) || prettyDate(new Date().toISOString().slice(0, 10));
 
-  var st = sid && window.GMStore ? window.GMStore.get(sid) : null;
   if (st) {
     document.getElementById('cert-name').textContent = st.name;
-    document.title = 'Certificate — ' + st.name;
+    document.title = 'Certificate of Achievement';
     if (showStats) {
       var stats = window.GMStore.stats(st.id);
       document.getElementById('st-games').textContent = stats.sessions;

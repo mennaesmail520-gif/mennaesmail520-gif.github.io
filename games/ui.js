@@ -25,6 +25,23 @@
     if (st.mode === 'teens') return 'Stage ' + (C.stages.indexOf(s) + 1);
     return s.name + ' · ages ' + s.age + ' · ' + s.cefr;
   }
+  /* The stage is a level. The age band belongs to the child layout only: a
+     sixteen-year-old beginner sits on the low stages and must not be told the
+     stage is for six-year-olds. Same rule as the course name, which the teen
+     layout already hides. */
+  function stageOptionText(s, mode) {
+    var n = C.stages.indexOf(s) + 1;
+    return mode === 'teens'
+      ? 'Stage ' + n + ' \u00b7 ' + s.name + ' \u00b7 ' + s.cefr
+      : 'Stage ' + n + ' \u00b7 ' + s.name + ' \u00b7 ages ' + s.age + ' \u00b7 ' + s.cefr;
+  }
+  function paintStageOptions(mode) {
+    var form = $('#form-student');
+    if (!form || !form.elements.stage) return;
+    Array.prototype.forEach.call(form.elements.stage.options, function (o) {
+      o.textContent = stageOptionText(stageById(o.value), mode);
+    });
+  }
   function initials(name) {
     return String(name).trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('') || '?';
   }
@@ -183,7 +200,7 @@
         '<td><span class="rb-name"><span class="av">' + esc(face(s)) + '</span><button type="button" data-open="' + s.id + '">' + esc(s.name) + '</button></span></td>' +
         '<td>' + (s.mode === 'teens' ? 'Stage ' + (C.stages.indexOf(stage) + 1) : esc(stage.name)) +
           '<br><span class="rb-num" style="font-size:.74rem;color:var(--text-3)">' +
-          esc(s.mode === 'teens' ? 'teen layout' : stage.age) + '</span></td>' +
+          esc(s.mode === 'teens' ? 'teen and adult layout' : stage.age) + '</span></td>' +
         '<td class="rb-num">' + stats.sessions + '</td>' +
         '<td class="rb-num">' + stats.accuracy + '%</td>' +
         '<td class="rb-num">' + stats.secure + '</td>' +
@@ -203,7 +220,7 @@
         ? '<div class="rb-wrap"><table class="rb-table"><thead><tr>' +
             '<th>Student</th><th>Stage</th><th>Games</th><th>Right</th><th>Secure</th><th>Learning</th><th>Due</th><th>Progress</th><th>Last</th>' +
           '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-          '<p class="gm-note">Secure means the word was answered right on three different days. Due means it is time to see it again. Progress is the share of the words touched that are secure.</p>'
+          '<p class="gm-note">Secure means the word was answered right on three different days. Due means it is time to see it again. Progress is the share of the words touched that are secure. A backup is a file of real children\'s names: keep it out of the repository and never send it in a message. Initials are enough if you would rather not write a full name.</p>'
         : '<div class="rb-wrap"><p class="rb-empty">No students yet. Add the first name and the record starts from their first game.</p></div>') +
       '<input type="file" accept="application/json,.json" id="gm-import-file" hidden>';
 
@@ -267,7 +284,7 @@
       '<div class="sd-head">' +
         '<div class="sd-id"><span class="av">' + esc(face(st)) + '</span><div>' +
           '<h2>' + esc(st.name) + '</h2>' +
-          '<p class="meta">' + esc(stageLine(st)) + ' · ' + (st.mode === 'teens' ? 'teen layout' : 'child layout') +
+          '<p class="meta">' + esc(stageLine(st)) + ' · ' + (st.mode === 'teens' ? 'teen and adult layout' : 'child layout') +
             ' · unit ' + (st.unit || 1) + ' · since ' + esc(st.createdAt) + '</p>' +
         '</div></div>' +
         '<div class="rb-tools">' +
@@ -327,6 +344,7 @@
     form.elements.name.value = st ? st.name : '';
     form.elements.stage.value = st ? st.stage : 'F';
     form.elements.mode.value = st ? (st.mode || 'kids') : 'kids';
+    paintStageOptions(form.elements.mode.value);
     form.elements.note.value = st ? (st.note || '') : '';
     form.dataset.id = st ? st.id : '';
     var chosen = st ? st.avatar : AVATARS[Math.floor(Math.random() * AVATARS.length)];
@@ -348,6 +366,7 @@
     var dlg = $('#dlg-student');
     var form = $('#form-student');
     $('#dlg-student-cancel').addEventListener('click', function () { dlg.close(); });
+    form.elements.mode.addEventListener('change', function () { paintStageOptions(form.elements.mode.value); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = form.elements.name.value.trim();
@@ -379,6 +398,12 @@
 
   /* ------------------------------------------------------------ certificates */
 
+  function vocabCount(st) {
+    var n = 0;
+    Object.keys(st.items || {}).forEach(function (k) { if (st.items[k] && st.items[k].ok > 0) n++; });
+    return n;
+  }
+
   function renderCert() {
     var host = $('#view-cert');
     var list = Store.all();
@@ -388,20 +413,30 @@
     }
     var st = active();
     var stats = Store.stats(st.id);
+    var secure = Store.secureCount(st);
+    var met = vocabCount(st);
+    var grammar = Store.grammarWorked(st);
+    var defaultAward = secure
+      ? 'for learning and keeping ' + secure + ' English word' + (secure === 1 ? '' : 's')
+      : (met ? 'for building a vocabulary of ' + met + ' English word' + (met === 1 ? '' : 's')
+             : 'for excellent work in English');
     var d = new Date();
     var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
     host.innerHTML =
       '<div class="rb-top"><h2>Certificate of achievement</h2><div class="rb-tools">' +
         '<button class="gm-btn gm-btn--main" type="button" data-print>Open and print</button>' +
       '</div></div>' +
-      '<p class="gm-hint">A4 landscape, in English, with the child\'s name, the reason for the award and the date. In the print dialog choose "Save as PDF" to keep a copy.</p>' +
+      '<p class="gm-hint">A4 landscape, in English, with the child\'s name, what they learned, and the date. In the print dialog choose "Save as PDF" to keep a copy, and untick "Headers and footers" if your browser offers it: that is where a web address would come from.</p>' +
       '<div class="gm-unit" style="margin-top:18px">' +
         '<label class="gm-field" style="margin:0"><span class="lab">Student</span><select class="gm-select" id="cert-student">' +
           list.map(function (s) { return '<option value="' + s.id + '"' + (s.id === st.id ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') +
         '</select></label>' +
         '<label class="gm-field" style="margin:0;min-width:220px"><span class="lab">Date</span><input type="date" id="cert-date" value="' + iso + '"></label>' +
       '</div>' +
-      '<label class="gm-field"><span class="lab">Award</span><input type="text" id="cert-award" value="for excellent work in English" maxlength="90"></label>' +
+      '<label class="gm-field"><span class="lab">Award</span><input type="text" id="cert-award" value="' + esc(defaultAward) + '" maxlength="90"></label>' +
+      '<p class="gm-note" style="margin:-6px 0 14px">The award carries what ' + esc(st.name) + ' actually learned: ' + secure + ' word' + (secure === 1 ? '' : 's') + ' learned and kept' +
+        (grammar.length ? ', and the grammar of the units played (' + esc(grammar.slice(0, 4).join(', ')) + (grammar.length > 4 ? '…' : '') + ')' : '') +
+        '. Both come from the record and change by themselves. You can edit the wording.</p>' +
       '<label class="gm-field"><span class="lab">A line about why (optional)</span><input type="text" id="cert-note" placeholder="for learning forty new words and reading every day" maxlength="140"></label>' +
       '<p class="gm-note">In the record: ' + stats.sessions + ' games, ' + stats.secure + ' words secure, ' + stats.accuracy + '% right. The certificate shows these numbers only if you tick the box.</p>' +
       '<label class="gm-field" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="cert-stats" checked style="width:auto"><span style="font-family:var(--font-text);font-size:.86rem;color:var(--text-2)">Show the numbers on the certificate</span></label>';

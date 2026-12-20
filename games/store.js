@@ -195,6 +195,63 @@
     return limit ? rows.slice(0, limit) : rows;
   }
 
+  /* How many words the child has learned and kept: right on three different days. */
+  function secureCount(st) {
+    var n = 0;
+    if (!st) return 0;
+    Object.keys(st.items || {}).forEach(function (k) {
+      if (mastery(st.items[k]) === 'secure') n++;
+    });
+    return n;
+  }
+
+  /* The grammar of the units this student actually played, in the order met. */
+  function grammarLabel(text) {
+    var t = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    var m = t.search(/\s(?:I|you|he|she|it|we|they|the|this|that|these|those|a|an|my|your|his|her|our|their|there|do|does|can|is|are|was|were|what|who|where|when|why|how|yes|no|listen|march|stop|stand|sit|jump|don't)\b/i);
+    if (m > 2) t = t.slice(0, m);
+    t = t.replace(/[.:;,\/]+$/, '').trim();
+    var cut = t.search(/[,:]/);
+    if (cut > 3) t = t.slice(0, cut);
+    t = t.replace(/\s+/g, ' ').trim().toLowerCase();
+    return t;
+  }
+
+  /* A few units need a name shorter than their scope-and-sequence sentence. */
+  var GRAMMAR_NAMES = {
+    'F:6': 'can / can\'t',
+    '1:3': 'there is / there are',
+    '2:5': 'past simple: irregular verbs',
+    '2:7': 'past simple: irregular verbs',
+    '2:8': 'comparative adjectives',
+    '3:1': 'could / couldn\'t',
+    '3:5': 'comparatives',
+    '3:6': 'zero conditional',
+    '3:8': 'will for the future',
+    '3:9': 'will for promises and offers'
+  };
+
+  function grammarWorked(st) {
+    var C = window.GM_CURRICULUM;
+    if (!C || !st) return [];
+    var out = [], seen = {};
+    (st.sessions || []).forEach(function (s) {
+      if (!s || !s.stage || !s.unit) return;
+      var key = s.stage + ':' + s.unit;
+      if (seen[key]) return;
+      seen[key] = 1;
+      var stage = null, unit = null;
+      C.stages.forEach(function (x) { if (x.id === s.stage) stage = x; });
+      if (!stage) return;
+      stage.units.forEach(function (u) { if (u.n === s.unit) unit = u; });
+      if (!unit || !unit.g) return;
+      var label = GRAMMAR_NAMES[s.stage + ':' + s.unit] || grammarLabel(unit.g);
+      if (label && out.indexOf(label) < 0) out.push(label);
+    });
+    return out;
+  }
+
   function exportJSON() {
     load();
     return JSON.stringify(db, null, 1);
@@ -242,6 +299,7 @@
     all: all, get: get, add: add, update: update, remove: remove,
     record: record, stats: stats, due: due, mastery: mastery,
     setting: setting, today: today, addDays: addDays, daysBetween: daysBetween,
+    secureCount: secureCount, grammarWorked: grammarWorked, grammarLabel: grammarLabel,
     exportJSON: exportJSON, importJSON: importJSON, reset: reset
   };
 })();
