@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placement test — English Pearls</title>
+<meta name="description" content="A placement test for English learners from first words to B1, built on the CEFR: a picture path for a child who does not read yet, a reading path for a student who does. Untimed, stored in the student's own record, printable for a lesson.">
+<meta name="author" content="Menna Ismail Abdelmoneam Elfiky">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0d">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon-180.png">
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/placement/placement.css">
+</head>
+<body class="is-placement">
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/"><img class="brand-mark" src="/assets/logo/mark-96.png" srcset="/assets/logo/mark-96.png 1x, /assets/logo/mark-192.png 2x" alt="" width="38" height="38" decoding="async"><span class="brand-txt"><span class="brand-name">Menna Ismail</span><span class="brand-full">Abdelmoneam Elfiky</span></span><span class="brand-ar" lang="ar" dir="rtl">منة إسماعيل</span></a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="/games/">Games</a>
+      <a href="/#teaching">Teaching</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pl-main">
+
+  <!-- ---------- who is sitting the test ---------- -->
+  <section class="pl-step is-on" id="step-who">
+    <p class="pl-kicker">English Pearls &middot; placement</p>
+    <h1 class="pl-title">Where does this student start?</h1>
+    <p class="pl-lede">Two questions pick the path: a picture test for a child who does not read yet, a reading test for a student who does. It is not timed, it is not a certificate, and the result is kept in that student's own record.</p>
+
+    <div class="pl-card">
+      <h2>Who is sitting it?</h2>
+      <p>Pick a student from the register, or write a new name. A name is all that is needed.</p>
+      <div class="pl-choices" id="who-list" style="margin-top:14px"></div>
+      <div class="pl-row" style="margin-top:14px">
+        <input id="who-new" type="text" maxlength="40" placeholder="New student's name" autocomplete="off"
+          style="flex:1 1 220px;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:11px 14px;font-family:var(--font-text);font-size:.95rem">
+        <button class="pl-btn" type="button" id="who-add">Use this name</button>
+      </div>
+      <p class="pl-note" id="who-note" hidden></p>
+    </div>
+
+    <details class="pl-card">
+      <summary style="cursor:pointer;font-family:var(--font-text);font-size:.9rem;color:var(--text-2)">How this test is built</summary>
+      <p style="margin-top:12px">The levels are the Common European Framework of Reference (CEFR), and every item is written to one level and one descriptor, so the result can be checked item by item rather than felt. The reading path is four blocks of eight items, one block per level from Pre-A1 to B1. A block counts as mastered at six of eight: that cut is a judgement, made item by item, of what a minimally competent student at that level would answer (the modified Angoff approach), not a pass mark picked to spread the class out. It is a starting position and should be reviewed against real results.</p>
+      <p>Guessing is counted, not waved away. With three options an item is answered right one time in three by luck alone, so six of eight is reached by guessing about two times in a hundred; on the picture path, eight of ten is reached by pointing at random about once in three hundred, and four of five in the sound part about once in twenty-two. A level is therefore never the product of a lucky streak, and a student who sits at the cut is reported as sitting at the cut rather than pushed up.</p>
+      <p>Three options rather than four is deliberate: Rodriguez's meta-analysis of eighty years of item research found three-option items perform as well as four-option ones (Rodriguez, 2005). Nothing here is timed, because speed is not what is being measured. Speaking and writing are left out: they cannot be scored reliably without a second marker, and a test that pretends to score them is worse than one that says so.</p>
+      <p>Sources: Council of Europe, <a href="https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale" rel="noopener">CEFR global scale</a>; Council of Europe, <a href="https://rm.coe.int/common-european-framework-of-reference-for-languages-companion-volume/16809ea0d4" rel="noopener">CEFR Companion Volume (2020)</a>, which sets the Pre-A1 level below A1; M. C. Rodriguez (2005), <a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1745-3992.2005.00006.x" rel="noopener">Three options are optimal for multiple-choice items</a>; standard setting by the modified Angoff method, as described in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1578558/" rel="noopener">Standard setting: comparison of two methods</a>. Pictures are drawn for this site or come from Twemoji (CC BY 4.0).</p>
+    </details>
+
+    <div class="pl-row">
+      <button class="pl-btn pl-btn--main" type="button" id="who-next" disabled>Continue</button>
+    </div>
+  </section>
+
+  <!-- ---------- the two questions ---------- -->
+  <section class="pl-step" id="step-intake">
+    <p class="pl-kicker" id="intake-who">Placement</p>
+    <h1 class="pl-title">Two questions first</h1>
+    <p class="pl-lede">They decide which test the student sits, not how hard it is. The same levels come out of both.</p>
+
+    <div class="pl-card">
+      <div class="pl-ask">
+        <h3>1. How old is the student?</h3>
+        <div class="pl-choices" id="age-choices">
+          <button class="pl-choice" type="button" data-age="4-6">4 to 6</button>
+          <button class="pl-choice" type="button" data-age="7-10">7 to 10</button>
+          <button class="pl-choice" type="button" data-age="11-14">11 to 14</button>
+          <button class="pl-choice" type="button" data-age="15+">15 and over</button>
+        </div>
+        <p class="pl-ar" lang="ar" dir="rtl">العمر بيغيّر شكل الاختبار بس، مش مستواه: الطفل الصغير بيشوف صور وألوان، والكبير بيقرأ.</p>
+      </div>
+
+      <div class="pl-ask">
+        <h3>2. Can the student read English?</h3>
+        <div class="pl-choices" id="read-choices">
+          <button class="pl-choice" type="button" data-reads="no">Not yet</button>
+          <button class="pl-choice" type="button" data-reads="little">A little</button>
+          <button class="pl-choice" type="button" data-reads="yes">Yes, easily</button>
+        </div>
+        <p class="pl-ar" lang="ar" dir="rtl">لو لسه مش بيقرأ خالص، اختاري «Not yet» — الاختبار هيبقى بالصور والصوت، واقعدي جنبه وسجّلي اللي بيشاور عليه.</p>
+      </div>
+
+      <div class="pl-row">
+        <button class="pl-btn pl-btn--main" type="button" id="intake-start" disabled>Start the test</button>
+        <button class="pl-btn pl-btn--ghost" type="button" id="intake-back">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- the test ---------- -->
+  <section class="pl-step" id="step-test">
+    <div class="pl-bar">
+      <div class="pl-who"><span class="pl-who-av" id="test-av"></span><b id="test-name"></b></div>
+      <div class="pl-count" id="test-count"></div>
+    </div>
+    <div class="pl-track"><i id="test-bar" style="width:0%"></i></div>
+
+    <div class="pl-card" id="test-card">
+      <p class="pl-part" id="test-part"></p>
+      <div id="test-body"></div>
+    </div>
+
+    <div class="pl-row">
+      <button class="pl-btn pl-btn--ghost" type="button" id="test-stop">Stop here</button>
+    </div>
+    <p class="pl-note" id="test-hint">Take as long as you need. This is not a timed test, and nothing is sent anywhere.</p>
+  </section>
+
+  <!-- ---------- the result ---------- -->
+  <section class="pl-step" id="step-result">
+    <p class="pl-kicker" id="result-kicker">Placement</p>
+    <h1 class="pl-title" id="result-title">The level</h1>
+    <div id="result-body"></div>
+  </section>
+
+</main>
+
+<footer class="pl-foot">
+  <p>Placement is a screening decision, not a certificate. The answers stay in this browser, on this device, inside that student's record; nothing is sent anywhere. <a href="/games/">Games and student records</a>.</p>
+</footer>
+
+<script src="/games/art.js"></script>
+<script src="/games/emoji-art.js"></script>
+<script src="/games/store.js"></script>
+<script src="/placement/items.js"></script>
+<script src="/placement/placement.js"></script>
+</body>
+</html>

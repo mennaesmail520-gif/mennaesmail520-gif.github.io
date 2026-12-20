@@ -1,0 +1,80 @@
+/* ============================================================
+   The printed placement result: A4 portrait, cream paper, no
+   address and no link on the sheet. Same rule as the certificate.
+   ============================================================ */
+@page{ size:A4 portrait; margin:0 }
+@page :first{ margin:0 }
+
+html,body{margin:0;background:#e9e4d8}
+body{
+  color:#231f18;font-family:var(--font-read,Georgia,serif);
+  -webkit-font-smoothing:antialiased;
+}
+
+.rp-tools{
+  max-width:210mm;margin:0 auto;padding:16px 18px 0;display:flex;gap:10px;flex-wrap:wrap;
+  align-items:center;justify-content:space-between;
+  font-family:var(--font-text,-apple-system,sans-serif);font-size:.8rem;color:#4a4438;
+}
+.rp-tools button{
+  border:1px solid #6e55db;background:#6e55db;color:#fff;border-radius:8px;
+  padding:10px 16px;font-family:inherit;font-size:.85rem;cursor:pointer;
+}
+.rp-tools .rp-back{background:transparent;border-color:#b3a68a;color:#4a4438}
+
+.rp-sheet{
+  width:210mm;min-height:297mm;box-sizing:border-box;margin:14px auto 40px;
+  background:#fdfaf1;padding:13mm 16mm;
+  box-shadow:0 24px 60px -28px rgb(40 30 10 / .5);
+  display:flex;flex-direction:column;
+}
+
+.rp-brand{display:flex;align-items:center;gap:9px;margin:0 0 2mm}
+.rp-brand img{width:26px;height:26px}
+.rp-brand span{font-family:var(--font-text,-apple-system,sans-serif);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#6b6252}
+
+.rp-title{font-family:var(--font-display,Georgia,serif);font-weight:400;font-size:23pt;line-height:1.05;letter-spacing:-.02em;margin:4mm 0 0}
+.rp-sub{font-family:var(--font-text,-apple-system,sans-serif);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#6e55db;margin:2mm 0 0}
+
+.rp-rule{height:1px;background:#cbbf9f;margin:4mm 0}
+
+.rp-who{display:flex;justify-content:space-between;gap:8mm;flex-wrap:wrap;margin:0 0 4.5mm}
+.rp-who div{min-width:60mm}
+.rp-who .cap{font-family:var(--font-text,-apple-system,sans-serif);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:#8a8272;margin:0 0 1mm}
+.rp-who .val{font-family:var(--font-display,Georgia,serif);font-size:15pt;margin:0;color:#231f18}
+
+.rp-level{
+  border:2px solid #bf9b3f;border-radius:3px;padding:4.5mm 6mm;margin:0 0 4.5mm;
+  background:linear-gradient(150deg,rgb(110 85 219 / .06),rgb(191 155 63 / .10));
+}
+.rp-level .cap{font-family:var(--font-text,-apple-system,sans-serif);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#8a8272;margin:0 0 2mm}
+.rp-level .big{font-family:var(--font-display,Georgia,serif);font-size:33pt;line-height:1;letter-spacing:-.03em;margin:0;color:#231f18}
+.rp-level .stage{font-family:var(--font-text,-apple-system,sans-serif);font-size:.92rem;color:#6e55db;margin:2.2mm 0 0}
+.rp-level .band{font-family:var(--font-text,-apple-system,sans-serif);font-size:.75rem;color:#6b6252;margin:1.5mm 0 0}
+
+.rp-h{font-family:var(--font-text,-apple-system,sans-serif);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#6e55db;margin:4.5mm 0 1.6mm}
+.rp-list{margin:0;padding-left:5mm;font-size:9.8pt;line-height:1.45;color:#3b352b}
+.rp-list li{margin:.9mm 0}
+
+.rp-table{width:100%;border-collapse:collapse;margin:2mm 0 0;font-family:var(--font-text,-apple-system,sans-serif);font-size:8.6pt}
+.rp-table th,.rp-table td{text-align:left;padding:1.6mm 2mm;border-bottom:1px solid #e2d9c4;color:#3b352b}
+.rp-table th{font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:#8a8272;font-weight:600}
+.rp-table td.num,.rp-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+.rp-note{font-family:var(--font-text,-apple-system,sans-serif);font-size:8.2pt;line-height:1.45;color:#6b6252;margin:2.4mm 0 0}
+
+.rp-ar{
+  font-family:var(--font-arabic,'Noto Naskh Arabic',serif);direction:rtl;text-align:right;
+  font-size:9pt;line-height:1.75;color:#4a4438;margin:2.4mm 0 0;
+}
+.rp-foot{
+  margin-top:auto;padding-top:4mm;border-top:1px solid #cbbf9f;
+  font-family:var(--font-text,-apple-system,sans-serif);font-size:7.6pt;color:#8a8272;
+  display:flex;justify-content:space-between;gap:6mm;
+}
+
+@media print{
+  html,body{background:#fff}
+  .rp-tools{display:none}
+  .rp-sheet{width:auto;min-height:0;height:297mm;margin:0;box-shadow:none;background:#fdfaf1;break-inside:avoid}
+}

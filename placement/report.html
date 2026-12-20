@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placement result — English Pearls</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/placement/report.css">
+<style>
+  /* the sheet owns its own page, so the browser has no margin to print a
+     header or a footer in: same rule as the certificate */
+  @page{ size:A4 portrait; margin:0 }
+  @page :first{ margin:0 }
+  html,body{ margin:0 }
+  @media print{ html,body{ margin:0; background:#fff } }
+</style>
+</head>
+<body>
+
+<div class="rp-tools">
+  <span>Placement result</span>
+  <span>
+    <a class="rp-back" href="/placement/">Back to the test</a>
+    <button type="button" id="rp-print">Print or save as PDF</button>
+  </span>
+</div>
+
+<div class="rp-sheet" id="sheet">
+  <div class="rp-brand">
+    <img src="/assets/logo/mark-96.png" alt="" width="26" height="26">
+    <span>English Pearls</span>
+  </div>
+  <h1 class="rp-title">Placement result</h1>
+  <p class="rp-sub" id="rp-path">Placement test</p>
+
+  <div class="rp-rule"></div>
+
+  <div class="rp-who">
+    <div><p class="cap">Student</p><p class="val" id="rp-name">&nbsp;</p></div>
+    <div><p class="cap">Date</p><p class="val" id="rp-date">&nbsp;</p></div>
+    <div><p class="cap">Sitting</p><p class="val" id="rp-sitting">&nbsp;</p></div>
+  </div>
+
+  <div class="rp-level">
+    <p class="cap">Level</p>
+    <p class="big" id="rp-level">&nbsp;</p>
+    <p class="stage" id="rp-stage">&nbsp;</p>
+    <p class="band" id="rp-band">&nbsp;</p>
+  </div>
+
+  <p class="rp-h">What they can do now</p>
+  <ul class="rp-list" id="rp-cando"></ul>
+
+  <p class="rp-h">What to work on next</p>
+  <ul class="rp-list" id="rp-next"></ul>
+
+  <p class="rp-h">How the level was decided</p>
+  <table class="rp-table">
+    <thead><tr><th>Block</th><th class="num">Right</th><th class="num">Cut</th><th>Result</th></tr></thead>
+    <tbody id="rp-rows"></tbody>
+  </table>
+  <p class="rp-note" id="rp-method"></p>
+
+  <p class="rp-ar" lang="ar" dir="rtl" id="rp-ar"></p>
+
+  <div class="rp-foot">
+    <span>English Pearls &middot; placement is a screening decision, not a certificate</span>
+    <span id="rp-version"></span>
+  </div>
+</div>
+
+<script src="/games/store.js"></script>
+<script>
+(function () {
+  'use strict';
+  function q(n) {
+    var m = new RegExp('[?&]' + n + '=([^&]*)').exec(location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+  function prettyDate(iso) {
+    if (!iso) return '';
+    var p = String(iso).split('-');
+    if (p.length !== 3) return iso;
+    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    return Number(p[2]) + ' ' + months[Number(p[1]) - 1] + ' ' + p[0];
+  }
+  var sid = q('sid'), ts = q('t');
+  var st = (window.GMStore && sid) ? window.GMStore.get(sid) : null;
+  var rec = st ? (st.placement || null) : null;
+  if (st && ts && Array.isArray(st.placementHistory)) {
+    var hit = st.placementHistory.filter(function (x) { return x.ts === ts; })[0];
+    if (hit) rec = hit;
+  }
+
+  function fail(msg) {
+    document.getElementById('sheet').innerHTML =
+      '<div class="rp-brand"><span>English Pearls</span></div>' +
+      '<h1 class="rp-title">No result to show</h1>' +
+      '<p class="rp-note">' + esc(msg) + '</p>';
+  }
+
+  if (!rec) { fail('This student has no saved placement yet. Sit the test first, then print the result.'); return; }
+
+  document.getElementById('rp-name').textContent = st.name || '';
+  document.getElementById('rp-date').textContent = prettyDate(rec.date);
+  document.getElementById('rp-path').textContent = rec.path === 'picture'
+    ? 'Placement test &middot; picture path'.replace('&middot;', '\u00b7')
+    : 'Placement test \u00b7 reading path';
+  document.getElementById('rp-sitting').textContent =
+    (rec.age === '4-6' ? 'age 4 to 6' : rec.age === '7-10' ? 'age 7 to 10' : rec.age === '11-14' ? 'age 11 to 14' : rec.age === '15+' ? 'age 15 and over' : '') +
+    (rec.reads ? ' \u00b7 ' + (rec.reads === 'no' ? 'does not read yet' : rec.reads === 'little' ? 'reads a little' : 'reads easily') : '');
+
+  document.getElementById('rp-level').textContent = rec.level || '';
+  document.getElementById('rp-stage').innerHTML = esc(rec.stageLabel || '').replace(/&amp;middot;/g, '\u00b7');
+  document.getElementById('rp-band').textContent =
+    (rec.confidence ? rec.confidence + ' \u00b7 ' : '') + (rec.right != null ? rec.right + ' of ' + rec.of + ' right \u00b7 ' : '') +
+    (rec.minutes ? (rec.minutes === 1 ? '1 minute' : rec.minutes + ' minutes') : '');
+
+  document.getElementById('rp-cando').innerHTML = (rec.cando || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+  document.getElementById('rp-next').innerHTML = (rec.next || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+
+  document.getElementById('rp-rows').innerHTML = (rec.blocks || []).map(function (b) {
+    var mark = b.cut == null ? 'reported only' : (b.right >= b.cut ? 'mastered' : 'not yet mastered');
+    return '<tr><td>' + esc(b.level) + '</td><td class="num">' + b.right + ' / ' + b.of + '</td><td class="num">' +
+      (b.cut == null ? '\u2014' : b.cut + ' / ' + b.of) + '</td><td>' + mark + '</td></tr>';
+  }).join('');
+
+  document.getElementById('rp-method').textContent = rec.path === 'picture'
+    ? 'The picture path asks a child who does not read yet to point and to listen: no reading, no writing, no timing. A part counts as secure at the cut shown.'
+    : 'A block counts as mastered at six of eight items. The test stops early when a student gets two or fewer of the eight in a block, so nobody is asked questions they cannot do.';
+
+  document.getElementById('rp-ar').textContent = rec.path === 'picture'
+    ? 'الاختبار ده بالصور والصوت، من غير قراءة ولا كتابة. النتيجة بتقول نقطة البداية المناسبة، ولو لسه مش بيعرف الحروف نبدأ بالصوت والصورة.'
+    : 'النتيجة دي مبنية على إجابات الطالب، وكل مجموعة أسئلة لمستوى. الاختبار مش بيقيس الكلام ولا الكتابة، فلو محتاجة تقييم لكلامه، ده بيحتاج جلسة معاكي.';
+
+  document.getElementById('rp-version').textContent = 'test v' + (rec.v || 1) + ' \u00b7 ' + prettyDate(rec.date);
+
+  document.getElementById('rp-print').addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>

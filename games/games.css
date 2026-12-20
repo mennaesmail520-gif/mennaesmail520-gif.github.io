@@ -327,6 +327,20 @@ html.cert-html{background:#e9e4d8}
 .cert-corner--tr{top:18px;right:18px;border-left:0;border-bottom:0}
 .cert-corner--bl{bottom:18px;left:18px;border-right:0;border-top:0}
 .cert-corner--br{bottom:18px;right:18px;border-left:0;border-top:0}
+/* A second frame, off by default. Two gold rules with a mitered jewel at each
+   corner, drawn with borders: no ornament images, no medal, nothing borrowed.
+   Add class "cert-fancy" to .cert-inner to switch the sheet to it. */
+.cert-inner.cert-fancy{border:0;outline:0}
+.cert-inner.cert-fancy::before,
+.cert-inner.cert-fancy::after{content:"";position:absolute;pointer-events:none}
+.cert-inner.cert-fancy::before{inset:15px;border:4px solid #bf9b3f}
+.cert-inner.cert-fancy::after{inset:28px;border:1px solid #cbb268}
+.cert-fancy .cert-corner{width:12px;height:12px;border:0;background:#bf9b3f;transform:rotate(45deg)}
+.cert-fancy .cert-corner--tl{top:22px;left:22px}
+.cert-fancy .cert-corner--tr{top:22px;right:22px}
+.cert-fancy .cert-corner--bl{bottom:22px;left:22px}
+.cert-fancy .cert-corner--br{bottom:22px;right:22px}
+
 .cert-brand{display:flex;align-items:center;gap:11px;justify-content:center;margin:0}
 .cert-brand img{width:34px;height:34px}
 /* The academy is the issuer: its name leads the sheet, her name and role follow. */
