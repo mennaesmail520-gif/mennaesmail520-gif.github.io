@@ -7,7 +7,7 @@
    files are kept, never the whole dictionary.
    ============================================================ */
 
-var VERSION = 'menna-2026-12-21e';
+var VERSION = 'menna-2026-12-21f';
 var SHELL = 'shell-' + VERSION;
 var PAGES = 'pages-' + VERSION;
 var ASSETS = 'assets-' + VERSION;

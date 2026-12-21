@@ -58,6 +58,7 @@
     steps.push({ t: 'build', words: PC.pick(L.words, 3) });
 
     if (L.sentences && L.sentences.length) steps.push({ t: 'read', items: L.sentences.slice(0, 2) });
+    if (L.understand && L.understand.length) steps.push({ t: 'understand', items: L.understand });
     if (L.tricky && L.tricky.length) steps.push({ t: 'tricky', items: L.tricky });
     steps.push({ t: 'done' });
     return steps;
@@ -70,6 +71,7 @@
       case 'find': return step.rounds.length;
       case 'blend': case 'build': case 'picture': return step.words.length;
       case 'read': case 'tricky': return step.items.length;
+      case 'understand': return step.items.length;
       default: return 1;
     }
   }
@@ -134,6 +136,7 @@
       case 'picture': picture(); break;
       case 'build': build(); break;
       case 'read': read(); break;
+      case 'understand': understand(); break;
       case 'tricky': tricky(); break;
       case 'done': done(); break;
     }
@@ -276,6 +279,26 @@
     board.innerHTML = html;
   }
 
+  /* --- read it and understand it ---
+     A sentence with no picture, then one question about what it says. The
+     answer can only come from the words, which is the part phonics research
+     is weaker on: decoding comes first, meaning after. */
+  function understand() {
+    var item = S.step.items[S.sub];
+    S.ctx.item = item;
+    S.ctx.answered = false;
+    board.innerHTML = head('Read it, then answer', (S.sub + 1) + ' of ' + S.step.items.length) +
+      '<div class="ph-stage"><p class="ph-sent">' + esc(item.s) + '</p>' +
+      '<div class="ph-actions" style="padding:0 0 10px">' +
+      '<button class="ph-btn" data-act="say-understand">' + ICON.speaker + ' Hear the sentence</button></div>' +
+      '<p class="ph-ask">' + esc(item.q) + '</p>' +
+      '<div class="ph-grid2">' +
+      '<button type="button" class="ph-choice" data-ans="a" style="font-size:1.15rem">' + esc(item.a) + '</button>' +
+      '<button type="button" class="ph-choice" data-ans="b" style="font-size:1.15rem">' + esc(item.b) + '</button>' +
+      '</div><p class="ph-say" id="ph-say">Read the sentence out loud first, then answer from the words, not from a picture.</p></div>' +
+      foot();
+  }
+
   /* --- the tricky words --- */
   function tricky() {
     var t = S.step.items[S.sub];
@@ -361,9 +384,30 @@
       if (a === 'say-word') { PC.say(S.ctx.word, 0.75); return; }
       if (a === 'find-tricky') { if (S.ctx.showFind) S.ctx.showFind(); return; }
       if (a === 'say-sentence') { PC.say(S.ctx.sentence, 0.8); return; }
+      if (a === 'say-understand') { if (S.ctx.item) PC.say(S.ctx.item.s, 0.8); return; }
       if (a === 'undo') {
         if (S.ctx.picked && S.ctx.picked.length) { S.ctx.picked.pop(); paintSlots(); }
         return;
+      }
+      return;
+    }
+
+    var ans = ev.target.closest('[data-ans]');
+    if (ans) {
+      if (!S.ctx.item || S.ctx.answered) return;
+      var pick = ans.getAttribute('data-ans');
+      if (pick === S.ctx.item.right) {
+        S.ctx.answered = true;
+        ans.classList.add('is-right');
+        PC.chime(true);
+        say('Yes. ' + esc(S.ctx.item.a) + '.', 'is-right');
+        Array.prototype.forEach.call(board.querySelectorAll('[data-ans]'), function (b) { b.disabled = true; });
+        setTimeout(advance, 1000);
+      } else {
+        ans.classList.add('is-wrong');
+        PC.chime(false);
+        say('Not that one. Read the sentence again.', 'is-wrong');
+        setTimeout(function () { ans.classList.remove('is-wrong'); }, 700);
       }
       return;
     }

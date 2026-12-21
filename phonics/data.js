@@ -123,6 +123,15 @@
         {s:'The dog can run.'},
         {s:'A red hen sat in a pot.'},
         {s:'Pat the cat.'}
+      ],
+      /* Read and understand: a sentence, then one question about what it
+         says. No picture, so the answer can only come from the words. Every
+         word here was checked against the sounds taught up to this lesson. */
+      understand:[
+        { s:'A cat sat on a mat.', q:'Is it a cat or a hen on the mat?', a:'A cat', b:'A hen', right:'a' },
+        { s:'The hen is in the mud.', q:'Is the hen in the mud or in the sun?', a:'In the mud', b:'In the sun', right:'a' },
+        { s:'Dad can run and hop.', q:'Can Dad run and hop, or sit and nap?', a:'Run and hop', b:'Sit and nap', right:'a' },
+        { s:'A red bug is on the rug.', q:'Is the bug on the rug or on the mat?', a:'On the rug', b:'On the mat', right:'a' }
       ] },
 
     { n:8, phase:3, set:'Set 6', title:'j v w x',
@@ -148,6 +157,13 @@
         {s:'The fish can swim.'},
         {s:'A thin cat sat on the mat.'},
         {s:'This is a chip shop.'}
+      ],
+      understand:[
+        { s:'The ship is at the dock.', q:'Is the ship at the dock?', a:'Yes', b:'No', right:'a' },
+        { s:'A thin man has a big chin.', q:'Is the man thin or thick?', a:'Thin', b:'Thick', right:'a' },
+        { s:'This fish is in the dish.', q:'Is the fish in the dish?', a:'Yes', b:'No', right:'a' },
+        { s:'The king has a ring.', q:'Has the king a ring or a hat?', a:'A ring', b:'A hat', right:'a' },
+        { s:'She can chat with her mom.', q:'Can she chat with her mom?', a:'Yes', b:'No', right:'a' }
       ] },
 
     { n:11, phase:3, set:'Set 9', title:'ai ee igh oa',
@@ -184,6 +200,13 @@
         {s:'My hair is wet.'},
         {s:'The chair is near the tree.'},
         {s:'My sister is better.'}
+      ],
+      understand:[
+        { s:'The boat is near the shore.', q:'Is the boat near the shore?', a:'Yes', b:'No', right:'a' },
+        { s:'My hair is wet.', q:'Is my hair wet or dry?', a:'Wet', b:'Dry', right:'a' },
+        { s:'We can hear the owl at night.', q:'Can we hear the owl at night?', a:'Yes', b:'No', right:'a' },
+        { s:'The coin is in the soil.', q:'Is the coin in the soil?', a:'Yes', b:'No', right:'a' },
+        { s:'Her sister has a red chair.', q:'Has her sister a red chair or a blue one?', a:'A red one', b:'A blue one', right:'a' }
       ] },
 
     { n:15, phase:3, set:'Phase 3 done', title:'Read anything here',

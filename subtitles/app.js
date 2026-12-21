@@ -38,6 +38,22 @@ const state = {
 
 const rows = new Map(); // index -> { row, area, tc, flag, state }
 
+/* Reading limits for Arabic subtitles, from the Netflix Arabic Timed Text Style
+   Guide (backlothelp.netflix.com/hc/en-us/articles/215517947), read on
+   21 December 2026:
+     §4  Character limitation: 42 characters per line
+     §13 Line treatment and line breaks: maximum two lines
+     §15 Reading speed limits: adult programmes up to 20 characters a second,
+         children's programmes up to 17
+   The 17 and 20 ceilings were in this file before, taken from the English
+   guide. For an Arabic target these are the same numbers, and the line length
+   and the line count are new. Nothing here changes what is exported: these are
+   flags on the row, nothing more. */
+const AR = { cps: 20, cpsChild: 17, charsPerLine: 42, maxLines: 2 };
+function limitsFor() {
+  return state.pair.tgt === 'ar' ? AR : { cps: 20, cpsChild: 17, charsPerLine: 0, maxLines: 0 };
+}
+
 const srcDir = () => shared.dirOf(state.pair.src);
 const tgtDir = () => shared.dirOf(state.pair.tgt);
 const srcName = () => shared.langName(state.pair.src);
@@ -350,15 +366,27 @@ function markRow(i) {
   r.row.dataset.active = state.active === i ? '1' : '0';
   r.state.textContent = done ? 'Done' : 'Open';
   const cps = cpsOf(c.tgt, c.end - c.start);
-  if (done && cps > 20) {
+  const lim = limitsFor();
+  const lines = String(c.tgt || '').split('\n').map((l) => l.trim()).filter((l) => l.length);
+  const longest = lines.reduce((m, l) => Math.max(m, l.length), 0);
+  const tooMany = lim.maxLines > 0 && lines.length > lim.maxLines;
+  const tooLong = lim.charsPerLine > 0 && longest > lim.charsPerLine;
+  if (done && cps > lim.cps) {
     r.flag.hidden = false;
     r.flag.textContent = cps.toFixed(0) + ' cps';
-    r.flag.title = 'Fast to read: ' + cps.toFixed(1) + ' characters a second. Around 20 is the comfortable ceiling.';
+    r.flag.title = 'Fast to read: ' + cps.toFixed(1) + ' characters a second. The Netflix Arabic guide allows up to ' + lim.cps + ' for adult programmes.';
     r.flag.classList.remove('cue-flag--calm');
-  } else if (done && cps > 17) {
+  } else if (done && (tooMany || tooLong)) {
+    r.flag.hidden = false;
+    r.flag.textContent = tooMany ? lines.length + ' lines' : longest + ' ch';
+    r.flag.title = tooMany
+      ? 'This line runs to ' + lines.length + ' lines. The Netflix Arabic guide allows two at most.'
+      : 'One line is ' + longest + ' characters. The Netflix Arabic guide allows ' + lim.charsPerLine + ' per line.';
+    r.flag.classList.remove('cue-flag--calm');
+  } else if (done && cps > lim.cpsChild) {
     r.flag.hidden = false;
     r.flag.textContent = cps.toFixed(0) + ' cps';
-    r.flag.title = 'A little quick: ' + cps.toFixed(1) + ' characters a second.';
+    r.flag.title = 'A little quick: ' + cps.toFixed(1) + ' characters a second. Fine for an adult programme, above the ' + lim.cpsChild + ' the Netflix Arabic guide allows for children\u2019s programmes.';
     r.flag.classList.add('cue-flag--calm');
   } else {
     r.flag.hidden = true;
