@@ -55,14 +55,23 @@
     var w = document.getElementById('ph-c-words');
     var t = document.getElementById('ph-c-tricky');
     if (!s) return;
-    s.innerHTML = D.check.sounds.map(function (g) {
-      var snd = D.sounds.filter(function (x) { return x.g === g; })[0];
-      return item('sounds', g, g, snd ? snd.ipa : '');
+    s.innerHTML = D.check.sounds.map(function (k) {
+      /* a card is one sound, not one spelling: th is two cards, /\u03b8/ and /\u00f0 */
+      var snd = PC.soundById(k) || D.sounds.filter(function (x) { return x.g === k; })[0];
+      if (!snd) return item('sounds', k, k, '');
+      return item('sounds', snd.id, snd.g, snd.key + ' ' + snd.ipa);
     }).join('');
     w.innerHTML = D.check.words.map(function (o) {
       return item('words', o.w, o.w, o.real ? '' : 'not a word');
     }).join('');
     t.innerHTML = D.check.trickyCheck.map(function (x) { return item('tricky', x, x, ''); }).join('');
+  }
+
+  /* a card key back to what a teacher reads: th-voiced -> th /\u00f0/ */
+  function labelOf(k) {
+    var snd = PC.soundById(k);
+    if (snd) return snd.g + ' ' + snd.ipa;
+    return k;
   }
 
   function paint(btn) {
@@ -114,7 +123,7 @@
     D.lessons.forEach(function (L) {
       var ss = D.sounds.filter(function (s) { return s.lv === L.n; });
       for (var i = 0; i < ss.length; i++) {
-        if (noSounds.indexOf(ss[i].g) >= 0) { start = Math.max(start, L.n); break; }
+        if (noSounds.indexOf(ss[i].g) >= 0 || noSounds.indexOf(ss[i].id) >= 0) { start = Math.max(start, L.n); break; }
       }
     });
     if (wordScore !== null && wordScore < 0.6 && start > 2) start -= 2;
@@ -142,7 +151,7 @@
     lines.push('<p class="big">' + (c1.total ? c1.yes + ' of ' + c1.total : '0') + ' sounds &middot; ' +
                (c2.total ? c2.yes + ' of ' + c2.total : '0') + ' words &middot; ' +
                (c3.total ? c3.yes + ' of ' + c3.total : '0') + ' tricky words</p>');
-    if (noSounds.length) lines.push('<p><b>Not secure yet:</b> ' + esc(noSounds.join(', ')) + '.</p>');
+    if (noSounds.length) lines.push('<p><b>Not secure yet:</b> ' + esc(noSounds.map(labelOf).join(', ')) + '.</p>');
     else if (c1.total) lines.push('<p><b>Every sound checked is secure.</b></p>');
     if (noWords.length) lines.push('<p><b>Words to read again:</b> ' + esc(noWords.join(', ')) + '.</p>');
     if (noTricky.length) lines.push('<p><b>Tricky words to revisit:</b> ' + esc(noTricky.join(', ')) + '.</p>');
@@ -161,7 +170,7 @@
       '<tr><td>Sounds known</td><td>' + c1.yes + ' of ' + c1.total + '</td></tr>' +
       '<tr><td>Words read</td><td>' + c2.yes + ' of ' + c2.total + '</td></tr>' +
       '<tr><td>Tricky words read</td><td>' + c3.yes + ' of ' + c3.total + '</td></tr>' +
-      '<tr><td>Not secure yet</td><td>' + esc(noSounds.concat(noTricky).join(', ')) + '</td></tr>' +
+      '<tr><td>Not secure yet</td><td>' + esc(noSounds.map(labelOf).concat(noTricky).join(', ')) + '</td></tr>' +
       '<tr><td>Words to practise</td><td>' + esc(noWords.join(', ')) + '</td></tr>' +
       '<tr><td>Start at</td><td>Lesson ' + start + (L ? ', ' + esc(L.title) : '') + '</td></tr>' +
       '<tr><td>Notes</td><td style="height:70px"></td></tr>' +

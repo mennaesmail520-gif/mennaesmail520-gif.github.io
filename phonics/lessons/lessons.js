@@ -37,9 +37,17 @@
     if (fresh.length) steps.push({ t: 'meet', sounds: fresh });
 
     var pool = taughtUpTo(L.n);
+    /* "Hear it, find it" asks which letters say a sound. th cannot be answered
+       that way: one spelling carries /θ/ and /ð/, so a card that showed th
+       would be asking which of the two the child means. th is taught in the
+       meet step, where each sound has its own button and its own word, and it
+       is left out of the rounds that can only answer with letters. */
+    function alone(s) { return D.sounds.filter(function (x) { return x.g === s.g; }).length === 1; }
+    var findFresh = fresh.filter(alone);
+    pool = pool.filter(alone);
     var rounds = [];
     for (var i = 0; i < 6; i++) {
-      var target = (i < 3 && fresh.length) ? fresh[i % fresh.length]
+      var target = (i < 3 && findFresh.length) ? findFresh[i % findFresh.length]
                  : pool[Math.floor(Math.random() * pool.length)];
       var others = PC.shuffle(pool.filter(function (s) { return s.g !== target.g; }));
       var opts = [target.g];
@@ -318,11 +326,18 @@
     S.ctx.word = word;
     S.ctx.phase = 'show';
 
+    var partNote = part
+      ? (part === 'th'
+          ? 'The <b>th</b> in purple here is the voiced sound, the one in <i>this</i>, not the one in <i>thin</i>. The rest has to be learned by sight.'
+          : 'The letters in purple say what they look like. The rest has to be learned by sight.')
+      : 'This one cannot be sounded out yet. Learn it by sight.';
+
     board.innerHTML = head('A tricky word', (S.sub + 1) + ' of ' + S.step.items.length) +
       '<div class="ph-stage"><div class="ph-trick"><div class="w">' + shown + '</div>' +
-      '<p class="ph-ask" style="margin:0">' + (part ? 'The letters in purple say what they look like. The rest has to be learned by sight.' : 'This one cannot be sounded out yet. Learn it by sight.') + '</p>' +
+      '<p class="ph-ask" style="margin:0">' + partNote + '</p>' +
       '<div class="ph-actions">' +
       '<button class="ph-btn" data-act="say-word">' + ICON.speaker + ' Hear it</button>' +
+      (part === 'th' ? '<button class="ph-btn" data-act="hear-th">' + ICON.speaker + ' Hear the th</button>' : '') +
       '<button class="ph-btn ph-btn--go" data-act="find-tricky">Find it ' + ICON.next + '</button>' +
       '</div></div><p class="ph-say" id="ph-say"></p></div>' + foot();
     PC.say(word, 0.72);
@@ -382,6 +397,12 @@
         return;
       }
       if (a === 'say-word') { PC.say(S.ctx.word, 0.75); return; }
+      if (a === 'hear-th') {
+        var ths = PC.soundById('th-voiced');
+        if (ths) PC.play(ths);
+        say('The <b>th</b> in this word is the voiced one: <i>this</i>, <i>that</i>, <i>the</i>.', 'is-right');
+        return;
+      }
       if (a === 'find-tricky') { if (S.ctx.showFind) S.ctx.showFind(); return; }
       if (a === 'say-sentence') { PC.say(S.ctx.sentence, 0.8); return; }
       if (a === 'say-understand') { if (S.ctx.item) PC.say(S.ctx.item.s, 0.8); return; }
@@ -459,7 +480,7 @@
         if (!S.ctx.segs || S.ctx.picked.length >= S.ctx.segs.length) return;
         S.ctx.picked.push(gr);
         paintSlots();
-        var snd = PC.soundFor(gr, S.lesson.n);
+        var snd = PC.soundForWord(gr, S.ctx.word, S.lesson.n);
         if (snd) PC.play(snd);
         if (S.ctx.picked.length === S.ctx.segs.length) {
           if (S.ctx.picked.join('') === S.ctx.segs.join('')) {
@@ -476,7 +497,8 @@
         return;
       }
       if (tile.closest('#ph-word')) {
-        var s2 = PC.soundFor(gr, S.lesson.n);
+        var sid = tile.getAttribute('data-s');
+        var s2 = sid ? PC.soundById(sid) : PC.soundForWord(gr, S.ctx.word, S.lesson.n);
         tile.classList.add('is-on');
         setTimeout(function () { tile.classList.remove('is-on'); }, 400);
         if (s2) PC.play(s2); else PC.say(gr, 0.8);

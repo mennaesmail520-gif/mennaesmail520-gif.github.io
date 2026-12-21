@@ -38,7 +38,7 @@
               PC.esc(label) + '</b><span>' + (lesson ? 'Lesson ' + lesson.n : '') + '</span></div>';
       html += '<div class="ph-snds">';
       sounds.forEach(function (x) {
-        html += '<button type="button" class="ph-snd" data-g="' + PC.esc(x.g) + '"' +
+        html += '<button type="button" class="ph-snd" data-g="' + PC.esc(x.g) + '" data-s="' + PC.esc(x.id) + '"' +
                 ' aria-label="Hear the sound ' + PC.esc(x.ipa) + ' as in ' + PC.esc(x.key) + '">' +
                 '<span class="sp">' + PLAY_SVG + '</span>' +
                 '<span class="g">' + PC.esc(x.g) + '</span>' +
@@ -68,7 +68,9 @@
     var btn = ev.target.closest('.ph-snd');
     if (!btn) return;
     var g = btn.getAttribute('data-g');
-    var s = D.sounds.filter(function (x) { return x.g === g; })[0];
+    var id = btn.getAttribute('data-s');
+    var s = id ? PC.soundById(id) : null;
+    if (!s) s = D.sounds.filter(function (x) { return x.g === g; })[0];
     if (!s) return;
     PC.play(s);
     btn.classList.add('is-on');

@@ -59,8 +59,8 @@
     { id:'ch', g:'ch',alt:['tch'],ipa:'/tʃ/',key:'chair',   art:'chair',    how:"t and sh together: ch as in chip. Short. No \"chuh\".", phase:3, set:8, kind:'affricate', f:2600, q:1.0, voiced:false },
     { id:'sh', g:'sh',alt:[],     ipa:'/ʃ/',key:'ship',    art:'ship',     how:"Finger on the lips: shhhh. Hold it. No \"shuh\".", phase:3, set:8, kind:'fric',      f:2500, q:1.4, voiced:false },
     { id:'th', g:'th',alt:[],     ipa:'/θ/',key:'thumb',   art:'thumb',    how:"Tongue between the teeth and blow: thhh, no voice. As in thumb. No \"thuh\".", phase:3, set:8, kind:'fric',      f:5400, q:0.6, voiced:false },
-    { id:'ng', g:'ng',alt:[],     ipa:'/ŋ/',key:'ring',    art:'ring',     how:"The end of sing: ng. Back of the mouth, and no hard g after it.", phase:3, set:8, kind:'nasal',     f:250 },
     { id:'th-voiced', g:'th',alt:[],     ipa:'/ð/',key:'this',    art:null,       how:"The same tongue between the teeth, with the voice on: th as in this.", phase:3, set:8, kind:'fric',      f:5400, q:0.6, voiced:true, note:'the same two letters, with the voice on' },
+    { id:'ng', g:'ng',alt:[],     ipa:'/ŋ/',key:'ring',    art:'ring',     how:"The end of sing: ng. Back of the mouth, and no hard g after it.", phase:3, set:8, kind:'nasal',     f:250 },
     { id:'ai', g:'ai',alt:['ay','a-e'], ipa:'/eɪ/',key:'rain', art:'rain',  how:"The name of the letter a: ai as in rain.", phase:3, set:9, kind:'vowel',     f:[530,1840,2480], to:[390,1990,2550] },
     { id:'ee', g:'ee',alt:['ea','e-e'], ipa:'/iː/',key:'tree', art:'tree',  how:"The name of the letter e: ee as in tree. You can hold it.", phase:3, set:9, kind:'vowel',     f:[270,2290,3010] },
     { id:'igh', g:'igh',alt:['i-e'],ipa:'/aɪ/',key:'light',  art:'light',   how:"The name of the letter i: igh as in light.", phase:3, set:9, kind:'vowel',     f:[730,1090,2440], to:[390,1990,2550] },
@@ -228,7 +228,7 @@
      phonics screening check calls them alien words.
   ------------------------------------------------------------ */
   var CHECK = {
-    sounds: ['s','a','t','p','i','n','m','d','g','o','c','k','e','u','r','h','b','f','l','j','v','w','x','z','qu','ch','sh','th','ng','ai','ee','igh','oa','oo','ar','or','ur','ow','oi','ear','air','er'],
+    sounds: ['s','a','t','p','i','n','m','d','g','o','c','k','e','u','r','h','b','f','l','j','v','w','x','z','qu','ch','sh','th','th-voiced','ng','ai','ee','igh','oa','oo-long','oo-short','ar','or','ur','ow','oi','ear','air','er'],
     words: [
       { w:'sat', real:true }, { w:'hop', real:true }, { w:'mug', real:true },
       { w:'chip', real:true }, { w:'rain', real:true }, { w:'book', real:true },

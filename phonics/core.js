@@ -59,6 +59,57 @@
     return best;
   }
 
+  /* ---------- th is one spelling and two sounds ----------
+     /θ/ in thin, /ð/ in this. Which one a word uses is a fact about the word,
+     not about the letters, so the word decides. A word not on this list gets
+     the unvoiced /θ/, which is the one most English words with th use. */
+  var TH_VOICED = {
+    the: 1, this: 1, that: 1, these: 1, those: 1, then: 1, them: 1, they: 1,
+    their: 1, theirs: 1, there: 1, "they're": 1, than: 1, though: 1, thus: 1,
+    therefore: 1, mother: 1, father: 1, brother: 1, other: 1, another: 1,
+    either: 1, neither: 1, weather: 1, feather: 1, leather: 1, together: 1,
+    with: 1, without: 1, smooth: 1, breathe: 1, bathe: 1, worthy: 1,
+    northern: 1, southern: 1, clothes: 1, soothe: 1
+  };
+
+  function isVoicedTh(word) {
+    var w = String(word == null ? '' : word).toLowerCase().replace(/[^a-z']/g, '');
+    return TH_VOICED[w] === 1;
+  }
+
+  /* oo is the other spelling with two sounds: /uː/ in moon, /ʊ/ in book.
+     Same rule: the word decides, and a word not on this list gets the long one. */
+  var OO_SHORT = {
+    book: 1, look: 1, good: 1, took: 1, foot: 1, wood: 1, hook: 1, cook: 1,
+    stood: 1, wool: 1, shook: 1, hood: 1, brook: 1, nook: 1, understood: 1,
+    mistook: 1, forsook: 1, woolly: 1
+  };
+
+  function isShortOo(word) {
+    var w = String(word == null ? '' : word).toLowerCase().replace(/[^a-z']/g, '');
+    return OO_SHORT[w] === 1;
+  }
+
+  function soundById(id) {
+    for (var i = 0; i < D.sounds.length; i++) if (D.sounds[i].id === id) return D.sounds[i];
+    return null;
+  }
+
+  /* the sound a letter makes in this word, at this level */
+  function soundForWord(grapheme, word, n) {
+    if (grapheme === 'th') {
+      var want = isVoicedTh(word) ? 'th-voiced' : 'th';
+      var s = soundById(want);
+      if (s && s.lv <= n) return s;
+    }
+    if (grapheme === 'oo') {
+      var want2 = isShortOo(word) ? 'oo-short' : 'oo-long';
+      var s2 = soundById(want2);
+      if (s2 && s2.lv <= n) return s2;
+    }
+    return soundFor(grapheme, n);
+  }
+
   /* ---------- sound ---------- */
   var ctx = null, master = null, noise = null, muted = false;
   function ac() {
@@ -366,7 +417,9 @@
   function buttons(word, level) {
     return segment(word, level).map(function (g) {
       var cls = g.length > 1 ? 'bar' : 'dot';
-      return '<span class="ph-g" data-g="' + esc(g) + '"><b>' + esc(g) + '</b><i class="' + cls + '"></i></span>';
+      var s = soundForWord(g, word, level);
+      return '<span class="ph-g" data-g="' + esc(g) + '"' + (s ? ' data-s="' + esc(s.id) + '"' : '') +
+             '><b>' + esc(g) + '</b><i class="' + cls + '"></i></span>';
     }).join('');
   }
 
@@ -378,6 +431,7 @@
   window.PC = {
     D: D, ART: ART,
     segment: segment, spellingsAt: spellingsAt, soundFor: soundFor,
+    soundForWord: soundForWord, soundById: soundById, isVoicedTh: isVoicedTh, isShortOo: isShortOo,
     play: playSound, chime: chime, say: say, stopVoice: stopVoice,
     hasRecording: function (s) { return !!(s && REC[s.id]); },
     reloadRecordings: function () { loadLocal(); },
