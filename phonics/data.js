@@ -106,7 +106,7 @@
       tricky:[{w:'I',part:''},{w:'no',part:'n'},{w:'go',part:'g'}], sentences:[] },
 
     { n:5, phase:2, set:'Set 5', title:'ck e u r',
-      focus:'ck only comes after a short vowel, at the end of a word: sock, duck.',
+      focus:'ck comes straight after a short vowel, in the same syllable: sock, duck.',
       words:['sock','sack','pick','kick','neck','duck','deck','rock','sun','mud','mug','rug','rat','run','red','pet','ten','pen','get','cup','cut','up','rest','nest','test','step','drum'],
       tricky:[{w:'into',part:'in'},{w:'is',part:''}], sentences:[] },
 

@@ -372,8 +372,8 @@ html.cert-html{background:#e9e4d8}
 .cert-sign{padding-right:clamp(0px,7vw,96px)}
 .cert-sign .line{border-top:1px solid #b3a68a;margin:0 0 8px;padding-top:0}
 .cert-sign .who{font-family:var(--font-display);font-size:1.05rem;color:#231f18}
-/* The signature: one element, so a photograph of her real signature can
-   replace it by swapping the contents for <img src="/games/signature.png" alt=""> */
+/* The signature is one text element in Great Vibes, so nothing can fail to
+   load. A photograph may replace it only once the file is in games/. */
 .sign-mark{
   font-family:'Great Vibes',cursive;font-size:2.5rem;line-height:1;color:#2b2150;
   margin:0 0 2px;min-height:1.1em;

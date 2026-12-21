@@ -14,6 +14,11 @@
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/terms/terms.css">
+<style>
+  /* the new Credits and Privacy sections use h3 sub-headings */
+  .section-body h3{font-size:1.18rem;line-height:1.32;letter-spacing:-.01em;margin:1.9em 0 .5em}
+  .section-body h3:first-child{margin-top:0}
+</style>
 </head>
 <body class="is-terms">
 <header class="site-head">
@@ -54,7 +59,7 @@
       <p class="terms-kicker">Copyright and terms of use</p>
       <h1 class="terms-title">The work here is mine. This page says what that means.</h1>
       <p class="terms-lede">Everything on this site was written, translated, drawn, designed and built by one person. You are welcome to read it and to point other people to it. Copying it, selling it, or feeding it to a model is a different matter, and this page sets out where the line sits.</p>
-      <p class="terms-version">This version: 17 December 2026</p>
+      <p class="terms-version">This version: 21 December 2026</p>
     </div>
   </header>
 
@@ -89,6 +94,7 @@
           <li>Adding the content to a dataset, or using it to train an AI model.</li>
           <li>Translating the content into another language, or reposting it where access is paid for.</li>
         </ul>
+        <p><b>One exception, for the dictionary.</b> The dictionary data is not mine and none of the clauses above apply to it. It comes from Wiktionary, through the extract published by kaikki.org, and it stays under its own licences, CC BY-SA and GFDL. Anyone may reuse that data, including in a dataset or to train a model, under those licences and with the attribution they ask for. What the clauses above cover is my own writing, teaching material, translations, design and code, not the dictionary entries.</p>
       </div>
     </section>
 
@@ -108,8 +114,48 @@
       </div>
     </section>
 
+
+    <section id="credits" class="section">
+      <div class="section-head"><span class="n">06</span><h2>Credits</h2></div>
+      <div class="section-body reveal">
+        <p>Not everything here is mine. This is what came from somewhere else, and the licence each part is used under.</p>
+
+        <h3>Phonics sound recordings</h3>
+        <p>The recordings of the sounds on the phonics pages are from the &ldquo;Learn IPA &ndash; American English&rdquo; series by Elise Linh Learn English, used under <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>, and packaged for use by <a href="https://github.com/vocamax/ipa-audios" target="_blank" rel="noreferrer">github.com/vocamax/ipa-audios</a>. The joined sounds (x, qu, ear, air, ure) are made from those recordings. They are American English; the IPA and the key words on the phonics pages are British.</p>
+
+        <h3>Fonts</h3>
+        <p>Every font is served from this site, and every one is under the SIL Open Font License 1.1, which allows it to be used and served here:</p>
+        <ul class="terms-list">
+          <li><b>Amiri</b>, for the Arabic. Copyright 2010&ndash;2022 The Amiri Project Authors. OFL 1.1.</li>
+          <li><b>Fraunces</b>. Copyright 2018 The Fraunces Project Authors. OFL 1.1.</li>
+          <li><b>Instrument Sans</b>. Copyright 2022 The Instrument Sans Project Authors. OFL 1.1.</li>
+          <li><b>Newsreader</b>. Copyright 2020 The Newsreader Project Authors. OFL 1.1.</li>
+          <li><b>Great Vibes</b>, for the signature on the certificates. Copyright 2015 The Great Vibes Pro Project Authors. OFL 1.1.</li>
+        </ul>
+        <p>No font is loaded from another site, so nothing about a visitor is sent to a font service.</p>
+
+        <h3>Images and video in the Library</h3>
+        <p>The manuscript images, the portraits of poets and the paintings in the Library say where they come from on the page that shows them, and all of those are public domain, from Wikimedia Commons.</p>
+        <p>These still need a credit and do not have one yet: the portraits of the critics and theorists, the diagrams, the phrasal-verb video clips, the Shakespeare scenes, and the vocal tract and stroboscopy recordings. No source is claimed for them here until it is confirmed. <!-- TODO (Menna): the full list of these files is in the README that came with this update; each needs a source and a licence, then a line in this section. --></p>
+      </div>
+    </section>
+
+    <section id="privacy" class="section">
+      <div class="section-head"><span class="n">07</span><h2>Privacy</h2></div>
+      <div class="section-body reveal">
+        <p>The site counts visitors. That is the only thing it collects, and this is exactly how.</p>
+        <ul class="terms-list">
+          <li><b>The count.</b> Page views are counted by <a href="https://abacus.jasoncameron.dev" target="_blank" rel="noreferrer">abacus.jasoncameron.dev</a>, a free counting service with no accounts. The site sends it the number of pages opened. It sends no name, no email address and no account, and nothing is asked of you to read a page.</li>
+          <li><b>Cookies.</b> An ordinary visit sets no cookie at all. Two cookies, <code>mi_self</code> and <code>mi_instinct</code>, exist only on my own devices and on the automated checks I run: they are set when the site is opened with a marker in the address, they last a year, and they keep my own visits out of the count. There is no advertising cookie and no tracking cookie of any kind.</li>
+          <li><b>What stays on your device.</b> Everything a child taps in the phonics lessons and in the games, a student's record, and the work in the writing, dictionary and translation workspaces stay in the browser, on that device. They are not sent anywhere, and they go when the browser's site data is cleared.</li>
+          <li><b>Email.</b> Email is the only way to reach me, and it is used only when you write to me first.</li>
+        </ul>
+        <p>Nothing here is sold, and nothing is shared with anyone.</p>
+      </div>
+    </section>
+
     <section id="arabic" class="section">
-      <div class="section-head"><span class="n">06</span><h2 lang="ar" dir="rtl">بالعربي</h2></div>
+      <div class="section-head"><span class="n">08</span><h2 lang="ar" dir="rtl">بالعربي</h2></div>
       <div class="section-body reveal terms-ar" lang="ar" dir="rtl">
         <h3>من يملك هذا العمل</h3>
         <p>كل ما في هذا الموقع من كتابة وترجمة ومواد تعليمية ومساحات عمل للترجمة والترجمة المرئية والمكتبة والقاموس والتصميم والبرمجة هو لي. اسمي منة إسماعيل عبدالمنعم الفقي، وحقوق النشر في هذا العمل لي: &copy; 2026.</p>
@@ -136,6 +182,22 @@
         <p>اكتب إلى <a href="mailto:mennaesmail520@gmail.com">mennaesmail520@gmail.com</a>، وقل ما تريد استخدامه، وأين سيظهر، وهل في الأمر مال.</p>
         <p>الإذن هو رد كتابي مني، ولا شيء غيره: لا سكوت، ولا رسالة قُرئت، ولا طلب يبدو معقولًا.</p>
 
+        <h3>شكر وتنويه</h3>
+        <p>ليس كل ما في هذا الموقع من صنعي. وهذا ما جاء من مكان آخر، والرخصة التي يُستعمل بها.</p>
+        <p><b>تسجيلات الأصوات في الفونيكس.</b> تسجيلات الأصوات في صفحات الفونيكس من سلسلة &laquo;Learn IPA &ndash; American English&raquo; لإليز لينه (Elise Linh Learn English)، وتُستعمل تحت رخصة <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>، وجُهّزت للاستعمال عبر <a href="https://github.com/vocamax/ipa-audios">github.com/vocamax/ipa-audios</a>. والأصوات المدمجة (x، qu، ear، air، ure) مصنوعة منها. وهي بنطق أمريكي، أما الرموز الصوتية والكلمات المفتاحية في صفحات الفونيكس فبريطانية.</p>
+        <p><b>الخطوط.</b> كل خط يُقدَّم من هذا الموقع، وكلها تحت رخصة SIL Open Font License 1.1، التي تسمح باستخدامها وتقديمها هنا: أميري (Amiri)، حقوق 2010&ndash;2022 لمؤلفي مشروع أميري؛ وFraunces، حقوق 2018 لمؤلفي مشروع Fraunces؛ وInstrument Sans، حقوق 2022 لمؤلفي مشروع Instrument Sans؛ وNewsreader، حقوق 2020 لمؤلفي مشروع Newsreader؛ وGreat Vibes لتوقيع الشهادات، حقوق 2015 لمؤلفي مشروع Great Vibes Pro. ولا يُحمَّل أي خط من موقع آخر، فلا يُرسَل شيء عن الزائر إلى خدمة خطوط.</p>
+        <p><b>الصور والفيديو في المكتبة.</b> صور المخطوطات وصور الشعراء واللوحات في المكتبة يظهر مصدرها في الصفحة التي تظهر فيها، وكلها في الملك العام من ويكيميديا كومنز. وهذه ما زالت تحتاج ذكر مصدر ولم يُذكر بعد: صور النقاد والمنظرين، والرسوم التوضيحية، ومقاطع الأفعال المركبة، ومشاهد شكسبير، وتسجيلات المسار الصوتي والحبال الصوتية. ولا يُنسب شيء منها إلى مصدر هنا حتى يتأكد المصدر.</p>
+
+        <h3>الخصوصية</h3>
+        <p>الموقع يعدّ الزوار. وهذا هو الشيء الوحيد الذي يجمعه، وهذه طريقته بالضبط.</p>
+        <ul class="terms-list">
+          <li><b>العدّ.</b> تُعدّ فتحات الصفحات خدمة <a href="https://abacus.jasoncameron.dev">abacus.jasoncameron.dev</a>، وهي خدمة عدّ مجانية بلا حسابات. يرسل إليها الموقع عدد الصفحات المفتوحة، ولا يرسل اسمًا ولا بريدًا ولا حسابًا، ولا يُطلب منك شيء لتقرأ صفحة.</li>
+          <li><b>الكوكيز.</b> الزيارة العادية لا تضع أي كوكي. وكوكيان اثنان، <code dir="ltr">mi_self</code> و <code dir="ltr">mi_instinct</code>، لا يوجدان إلا على أجهزتي وعلى الفحوص الآلية التي أجريها: يُوضعان عندما يُفتح الموقع بعلامة في العنوان، ويدومان سنة، ويُبقيان زياراتي خارج العدد. ولا كوكي إعلانات ولا كوكي تتبّع من أي نوع.</li>
+          <li><b>ما يبقى على جهازك.</b> كل ما يضغطه الطفل في دروس الفونيكس وفي الألعاب، وسجل الطالب، والعمل في مساحات الكتابة والقاموس والترجمة، يبقى في المتصفح على هذا الجهاز، ولا يُرسَل إلى أي مكان، ويذهب بذهاب بيانات الموقع من المتصفح.</li>
+          <li><b>البريد.</b> البريد هو الطريق الوحيد إليّ، ولا يُستعمل إلا عندما تكتب إليّ أولًا.</li>
+        </ul>
+        <p>ولا شيء هنا يُباع، ولا يُشارَك مع أحد.</p>
+
         <h3>تغيير هذه الشروط</h3>
         <p>قد تتغير هذه الشروط. التاريخ المكتوب أعلى الصفحة هو النسخة السارية الآن. وإذا أُذن لك بموجب نسخة أقدم، فالرد الذي أُرسل إليك يظل يحدد ما يغطيه.</p>
         <p class="terms-copyline" dir="rtl">&copy; 2026 منة إسماعيل عبدالمنعم الفقي. جميع الحقوق محفوظة.</p>
@@ -159,6 +221,7 @@
         <li><a href="/dictionary/">Dictionary</a></li>
         <li><a href="/cv/">CV</a></li>
         <li><a href="mailto:mennaesmail520@gmail.com">Email</a></li>
+        <li><a href="/terms/#privacy">Privacy</a></li>
       </ul>
     </div>
     <div class="foot-rule"></div>
