@@ -7,7 +7,7 @@
    files are kept, never the whole dictionary.
    ============================================================ */
 
-var VERSION = 'menna-2026-12-21f';
+var VERSION = 'menna-2026-12-21g';
 var SHELL = 'shell-' + VERSION;
 var PAGES = 'pages-' + VERSION;
 var ASSETS = 'assets-' + VERSION;
@@ -29,6 +29,7 @@ var PRECACHE = [
   '/assets/favicon.svg',
   '/assets/style.css',
   '/assets/site.js',
+  '/assets/languages.js',
   '/assets/search.js',
   '/assets/search-index.js'
 ];

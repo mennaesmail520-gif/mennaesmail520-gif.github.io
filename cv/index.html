@@ -61,7 +61,13 @@
       <img class="cv-mark" src="/assets/logo/emblem-192.png" alt="" width="58" height="58" decoding="async">
       <h1>Menna Ismail Abdelmoneam Elfiky</h1>
       <p class="cv-ar" lang="ar" dir="rtl">منة إسماعيل عبدالمنعم الفقي</p>
-      <p class="cv-role">Freelance Arabic, English, Spanish translator</p>
+      <!-- TODO (Menna): the languages line below is written once, in
+           /assets/languages.js, and both this page and the home page read it from
+           there. The CV used to say "Freelance Arabic, English, Spanish translator"
+           and the home page "English into Arabic"; the one sentence now names all
+           three languages and the direction. Change it in that file, not here, then
+           delete this comment. -->
+      <p class="cv-role">Freelance translator<span class="cv-role-langs" data-languages></span></p>
       <ul class="cv-contact">
         <li><a href="mailto:mennaesmail520@gmail.com">mennaesmail520@gmail.com</a></li>
         <li>Tala, Menoufia, Egypt</li>
@@ -71,6 +77,10 @@
     </header>
 
     <p class="cv-summary">Freelance translator since January 2024: English into Arabic film and television dialogue, cultural adaptation and time-coded subtitles, with <i>Dune: Part Two</i> and <i>The Slumber Party</i> among the projects. Teaches English online and runs the English Pearls learning community.</p>
+    <!-- TODO (Menna): keep this line or cut it? "4 hours a week" reads as little
+         time to a client, and some read it as all the time they get. The wording
+         below is exactly as she wrote it and is not changed. Decide, then delete
+         this comment. -->
     <p class="cv-avail"><b>Available immediately</b> for freelance work: 4 hours a week, remote preferred.</p>
 
     <section class="cv-sec">
@@ -215,6 +225,7 @@
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/languages.js" defer></script>
 <script>
   document.getElementById('cv-print').addEventListener('click', function () { window.print(); });
 </script>

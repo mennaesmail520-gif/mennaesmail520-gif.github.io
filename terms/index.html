@@ -150,9 +150,10 @@
           <li><b>The count.</b> Page views are counted by <a href="https://abacus.jasoncameron.dev" target="_blank" rel="noreferrer">abacus.jasoncameron.dev</a>, a free counting service with no accounts. The site sends it the number of pages opened. It sends no name, no email address and no account, and nothing is asked of you to read a page.</li>
           <li><b>Cookies.</b> An ordinary visit sets no cookie at all. Two cookies, <code>mi_self</code> and <code>mi_instinct</code>, exist only on my own devices and on the automated checks I run: they are set when the site is opened with a marker in the address, they last a year, and they keep my own visits out of the count. There is no advertising cookie and no tracking cookie of any kind.</li>
           <li><b>What stays on your device.</b> Everything a child taps in the phonics lessons and in the games, a student's record, and the work in the writing, dictionary and translation workspaces stay in the browser, on that device. They are not sent anywhere, and they go when the browser's site data is cleared.</li>
+          <li><b>The speech model in the subtitling tool.</b> One part of the site does fetch something from other servers. If you press <b>Make subtitles</b> in the subtitling workspace, because a film arrived with no subtitle file, the page downloads Whisper, the speech model that does the listening. It takes the code that runs the model from <a href="https://cdn.jsdelivr.net" target="_blank" rel="noreferrer">cdn.jsdelivr.net</a>, and the model itself from <a href="https://huggingface.co" target="_blank" rel="noreferrer">Hugging Face</a>, where it is published: about 44&nbsp;MB for the smaller model, about 82&nbsp;MB for the better one, once. The film and its sound track are not sent with that request: they are read inside the page, on your device, and the timed lines come back on your device. The model is kept in this browser's cache for this site, in a cache named <code>transformers-cache</code>, so the next film needs no download; clearing this site's data removes it. As with any file fetched from another site, those two services see the request and the address your connection comes from.</li>
           <li><b>Email.</b> Email is the only way to reach me, and it is used only when you write to me first.</li>
         </ul>
-        <p>Nothing here is sold, and nothing is shared with anyone.</p>
+        <p>The counting service and the two hosts that serve the speech model are the only places a request from this site goes. Nothing here is sold, and nothing is shared with anyone else.</p>
       </div>
     </section>
 
@@ -196,9 +197,12 @@
           <li><b>العدّ.</b> تُعدّ فتحات الصفحات خدمة <a href="https://abacus.jasoncameron.dev">abacus.jasoncameron.dev</a>، وهي خدمة عدّ مجانية بلا حسابات. يرسل إليها الموقع عدد الصفحات المفتوحة، ولا يرسل اسمًا ولا بريدًا ولا حسابًا، ولا يُطلب منك شيء لتقرأ صفحة.</li>
           <li><b>الكوكيز.</b> الزيارة العادية لا تضع أي كوكي. وكوكيان اثنان، <code dir="ltr">mi_self</code> و <code dir="ltr">mi_instinct</code>، لا يوجدان إلا على أجهزتي وعلى الفحوص الآلية التي أجريها: يُوضعان عندما يُفتح الموقع بعلامة في العنوان، ويدومان سنة، ويُبقيان زياراتي خارج العدد. ولا كوكي إعلانات ولا كوكي تتبّع من أي نوع.</li>
           <li><b>ما يبقى على جهازك.</b> كل ما يضغطه الطفل في دروس الفونيكس وفي الألعاب، وسجل الطالب، والعمل في مساحات الكتابة والقاموس والترجمة، يبقى في المتصفح على هذا الجهاز، ولا يُرسَل إلى أي مكان، ويذهب بذهاب بيانات الموقع من المتصفح.</li>
+          <!-- REVIEW-AR -->
+          <li><b>موديل سماع الكلام في أداة الترجمة المرئية.</b> جزء واحد في الموقع يجلب شيئًا من خوادم أخرى. إذا ضغطت زرّ <code dir="ltr">Make subtitles</code> في مساحة الترجمة المرئية، لأن الفيلم جاء بلا ملف ترجمة، نزّلت الصفحة موديل ويسبر (Whisper) الذي يسمع الكلام. تجلب الشيفرة التي تشغّل الموديل من <a href="https://cdn.jsdelivr.net">cdn.jsdelivr.net</a>، والموديل نفسه من <a href="https://huggingface.co">Hugging Face</a> حيث يُنشر: نحو ٤٤ ميغابايت للموديل الأصغر، ونحو ٨٢ ميغابايت للأفضل، مرة واحدة. ولا يُرسَل الفيلم ولا صوته مع هذا الطلب: يُقرأان داخل الصفحة على جهازك، ويعود الكلام موقوتًا على جهازك. ويُحفظ الموديل في مخزن المتصفح الخاص بهذا الموقع، في مخزن اسمه <code dir="ltr">transformers-cache</code>، فلا يحتاج الفيلم التالي إلى تنزيل، ويمحوه محو بيانات الموقع. وكأي ملف يُجلب من موقع آخر، ترى هاتان الخدمتان الطلب والعنوان الذي يأتي منه اتصالك.</li>
           <li><b>البريد.</b> البريد هو الطريق الوحيد إليّ، ولا يُستعمل إلا عندما تكتب إليّ أولًا.</li>
         </ul>
-        <p>ولا شيء هنا يُباع، ولا يُشارَك مع أحد.</p>
+        <!-- REVIEW-AR -->
+        <p>ولا تخرج من هذا الموقع طلبات إلا إلى خدمة العدّ والمضيفين اللذين يأتي منهما موديل الكلام. ولا شيء هنا يُباع، ولا يُشارَك مع أحد غيرهم.</p>
 
         <h3>تغيير هذه الشروط</h3>
         <p>قد تتغير هذه الشروط. التاريخ المكتوب أعلى الصفحة هو النسخة السارية الآن. وإذا أُذن لك بموجب نسخة أقدم، فالرد الذي أُرسل إليك يظل يحدد ما يغطيه.</p>
