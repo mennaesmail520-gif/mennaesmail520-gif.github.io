@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Placement result — English Pearls</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e9e4d8">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
@@ -17,6 +18,8 @@
   html,body{ margin:0 }
   @media print{ html,body{ margin:0; background:#fff } }
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="/assets/pwa.js" defer></script>
 </head>
 <body>
 
@@ -115,7 +118,7 @@
     ? 'Placement test &middot; picture path'.replace('&middot;', '\u00b7')
     : 'Placement test \u00b7 reading path';
   document.getElementById('rp-sitting').textContent =
-    (rec.age === '4-6' ? 'age 4 to 6' : rec.age === '7-10' ? 'age 7 to 10' : rec.age === '11-14' ? 'age 11 to 14' : rec.age === '15+' ? 'age 15 and over' : '') +
+    (rec.age === '4-6' ? 'age 4 to 6' : rec.age === '7-10' ? 'age 7 to 10' : rec.age === '11-14' ? 'age 11 to 14' : rec.age === '15-17' ? 'age 15 to 17' : rec.age === '18-25' ? 'age 18 to 25' : rec.age === '15+' ? 'age 15 and over' : '') +
     (rec.reads ? ' \u00b7 ' + (rec.reads === 'no' ? 'does not read yet' : rec.reads === 'little' ? 'reads a little' : 'reads easily') : '');
 
   document.getElementById('rp-level').textContent = rec.level || '';

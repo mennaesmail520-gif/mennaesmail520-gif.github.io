@@ -14,6 +14,8 @@
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/games/games.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="/assets/pwa.js" defer></script>
 </head>
 <body class="is-games">
 <header class="site-head">
@@ -53,7 +55,7 @@
   <div class="gm-hero">
     <p class="gm-kicker">Teaching &middot; for children, teenagers and adults</p>
     <h1 class="gm-title">Games, a name on the screen, and a record that stays yours.</h1>
-    <p class="gm-lede">Seven games for children, six for teenagers and adults. They follow the order the modern primary courses teach in: the unit topics, the key words and the grammar point of each unit, then the sounds in their phonics order. A child picks their name, plays, and sees their own name on every screen. What they get right is kept, word by word, so you can see what is secure and what needs another look, and print a certificate when it is earned.</p>
+    <p class="gm-lede">Seven games for children, six for teenagers and adults. Stages 1 to 4 follow the order the modern primary courses teach in: the unit topics, the key words and the grammar point of each unit, then the sounds in their phonics order. Stages 5 to 7 carry older students from A2 to B2: reading for meaning, writing with purpose, and the English of work and study. A child picks their name, plays, and sees their own name on every screen. What they get right is kept, word by word, so you can see what is secure and what needs another look, and print a certificate when it is earned.</p>
     <p class="gm-hint">Pick a student, pick a unit, pick a game. Each student has their own layout as well as their own level: children get the pictures and the stars, teenagers and adults get the same words in a quieter frame with a score and a streak.</p>
 
     <div class="gm-privacy">
@@ -98,7 +100,7 @@
 
   <section class="gm-view" style="border-top:1px solid var(--line);margin-top:30px">
     <p class="sd-h3" style="margin-top:26px">Where the order comes from</p>
-    <p class="gm-hint" style="max-width:80ch">The four stages follow <b>Cambridge Primary Path, Second edition</b> (Cambridge University Press), Levels F, 1, 2 and 3: the unit questions, the key words and the grammar point of each unit are taken from that course's published Scope and Sequence. The order of sounds follows <b>Oxford Phonics World</b> (Oxford University Press, 44 sounds in five levels) and the phonics objectives of <b>Cambridge Primary English 0058</b>. The games, the sentences and the record book are made here, and the pictures are either drawn for this site or the open Twemoji set (<a href="https://github.com/jdecked/twemoji" rel="noopener">CC BY 4.0</a>): no page, exercise, text or picture from those books is reproduced. The review is spaced on purpose, which is what the research on children's vocabulary learning supports: <a href="https://onlinelibrary.wiley.com/doi/10.1002/acp.2956" rel="noopener">Goossens et al. 2014</a>, <a href="https://onlinelibrary.wiley.com/doi/10.1002/acp.3245" rel="noopener">2016</a>; games and language learning: <a href="https://scholarspace.manoa.hawaii.edu/server/api/core/bitstreams/df6a3c0d-9f82-40dc-8491-40c5fd2972ab/content" rel="noopener">Dixon, Dixon and Jordan 2022</a>.</p>
+    <p class="gm-hint" style="max-width:80ch">The first four stages follow <b>Cambridge Primary Path, Second edition</b> (Cambridge University Press), Levels F, 1, 2 and 3: the unit questions, the key words and the grammar point of each unit are taken from that course's published Scope and Sequence. The three stages above them are not taken from a course: their word lists and grammar points are written here against the <b>CEFR</b> bands A2 to B2, so no publisher's syllabus is implied. The order of sounds follows <b>Oxford Phonics World</b> (Oxford University Press, 44 sounds in five levels) and the phonics objectives of <b>Cambridge Primary English 0058</b>. The games, the sentences and the record book are made here, and the pictures are either drawn for this site or the open Twemoji set (<a href="https://github.com/jdecked/twemoji" rel="noopener">CC BY 4.0</a>): no page, exercise, text or picture from those books is reproduced. The review is spaced on purpose, which is what the research on children's vocabulary learning supports: <a href="https://onlinelibrary.wiley.com/doi/10.1002/acp.2956" rel="noopener">Goossens et al. 2014</a>, <a href="https://onlinelibrary.wiley.com/doi/10.1002/acp.3245" rel="noopener">2016</a>; games and language learning: <a href="https://scholarspace.manoa.hawaii.edu/server/api/core/bitstreams/df6a3c0d-9f82-40dc-8491-40c5fd2972ab/content" rel="noopener">Dixon, Dixon and Jordan 2022</a>.</p>
   </section>
 </main>
 
@@ -136,6 +138,9 @@
         <option value="1">Stage 2 · First sentences · ages 6–8 · Pre-A1 to A1</option>
         <option value="2">Stage 3 · Reading and writing · ages 8–10 · A1</option>
         <option value="3">Stage 4 · Longer texts · ages 9–11 · A1 to A2</option>
+        <option value="4">Stage 5 · Reading for meaning · ages 11–14 · A2 to B1</option>
+        <option value="5">Stage 6 · Writing with purpose · ages 14–18 · B1</option>
+        <option value="6">Stage 7 · Independent English · ages 18–25 · B1 to B2</option>
       </select>
     </label>
     <div class="gm-field"><span class="lab">Picture</span><div class="gm-avatars" id="gm-avatars"></div></div>
@@ -150,7 +155,7 @@
       <button class="gm-btn gm-btn--main" type="submit">Save</button>
       <button class="gm-btn" type="button" id="dlg-student-cancel">Cancel</button>
     </div>
-    <p class="gm-note">The stage sets the units, the words and the grammar the games draw on. You can change it any time.</p>
+    <p class="gm-note">The stage sets the units, the words and the grammar the games draw on, and it picks the layout to match: stages 1 to 4 open for children, stages 5 to 7 for teenagers and adults. You can change either one any time.</p>
   </form>
 </dialog>
 

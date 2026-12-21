@@ -31,16 +31,30 @@
      layout already hides. */
   function stageOptionText(s, mode) {
     var n = C.stages.indexOf(s) + 1;
-    return mode === 'teens'
-      ? 'Stage ' + n + ' \u00b7 ' + s.name + ' \u00b7 ' + s.cefr
-      : 'Stage ' + n + ' \u00b7 ' + s.name + ' \u00b7 ages ' + s.age + ' \u00b7 ' + s.cefr;
+    /* the four primary stages keep their age band out of the teen list: a
+       sixteen-year-old beginner sits on Stage 1 and is not told it is for
+       four-year-olds. The stages written for teenagers and adults are chosen
+       by age, so their band stays in the list either way. */
+    var showAge = mode !== 'teens' || s.mode === 'teens';
+    return 'Stage ' + n + ' \u00b7 ' + s.name + ' \u00b7 ' +
+      (showAge ? 'ages ' + s.age + ' \u00b7 ' : '') + s.cefr;
   }
   function paintStageOptions(mode) {
     var form = $('#form-student');
     if (!form || !form.elements.stage) return;
-    Array.prototype.forEach.call(form.elements.stage.options, function (o) {
-      o.textContent = stageOptionText(stageById(o.value), mode);
-    });
+    var sel = form.elements.stage;
+    var keep = sel.value;
+    sel.innerHTML = C.stages.map(function (s) {
+      return '<option value="' + s.id + '">' + esc(stageOptionText(s, mode)) + '</option>';
+    }).join('');
+    if (keep && sel.querySelector('option[value="' + keep + '"]')) sel.value = keep;
+  }
+  /* Every stage says which layout it is written for: the four primary stages
+     for the child layout, the three above them for teenagers and adults. The
+     stage sets the layout when she picks one, and she can still change it. */
+  function defaultMode(id) {
+    var s = stageById(id);
+    return s && s.mode === 'teens' ? 'teens' : 'kids';
   }
   function initials(name) {
     return String(name).trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('') || '?';
@@ -128,7 +142,7 @@
       '<div><h2>' + (st.mode === 'teens' ? '' : '<span class="av">' + esc(face(st)) + '</span>') +
         (st.mode === 'teens' ? 'Ready, ' : 'Hello, ') + esc(st.name) + (st.mode === 'teens' ? '.' : '!') + '</h2>' +
         '<p class="sub">' + esc(stageLine(st)) +
-        (st.mode === 'teens' ? '' : ' · ' + esc(C.source.course.split('(')[0].trim()) + ' ' + esc(stage.course)) + '</p></div>' +
+        (st.mode === 'teens' || !/^Level/.test(stage.course || '') ? '' : ' · ' + esc(C.source.course.split('(')[0].trim()) + ' ' + esc(stage.course)) + '</p></div>' +
       '<div class="gm-facts">' +
         '<div class="gm-fact">Words due<b>' + stats.due + '</b></div>' +
         '<div class="gm-fact">Words secure<b>' + stats.secure + '</b></div>' +
@@ -344,6 +358,9 @@
     form.elements.name.value = st ? st.name : '';
     form.elements.stage.value = st ? st.stage : 'F';
     form.elements.mode.value = st ? (st.mode || 'kids') : 'kids';
+    /* A new student gets the layout its stage is written for; an existing one
+       keeps the layout already in the record. */
+    form._modeTouched = !!st;
     paintStageOptions(form.elements.mode.value);
     form.elements.note.value = st ? (st.note || '') : '';
     form.dataset.id = st ? st.id : '';
@@ -366,7 +383,16 @@
     var dlg = $('#dlg-student');
     var form = $('#form-student');
     $('#dlg-student-cancel').addEventListener('click', function () { dlg.close(); });
-    form.elements.mode.addEventListener('change', function () { paintStageOptions(form.elements.mode.value); });
+    form.elements.mode.addEventListener('change', function () {
+      form._modeTouched = true;
+      paintStageOptions(form.elements.mode.value);
+    });
+    form.elements.stage.addEventListener('change', function () {
+      if (!form._modeTouched) {
+        form.elements.mode.value = defaultMode(form.elements.stage.value);
+        paintStageOptions(form.elements.mode.value);
+      }
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = form.elements.name.value.trim();

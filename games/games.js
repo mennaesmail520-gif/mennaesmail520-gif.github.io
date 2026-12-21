@@ -178,6 +178,7 @@
     var rounds = [], i;
     if (game === 'pairs') {
       var wp = wordsOf(stage, unit, true, 'kids');
+      if (wp.length < 2) return [];
       var chosen = pick(wp, Math.min(6, wp.length));
       return [{ kind: 'pairs', pairs: chosen }];
     }
@@ -253,8 +254,13 @@
     document.getElementById('gm-games').hidden = true;
     document.getElementById('gm-play').hidden = false;
     if (!rounds.length) {
-      host.innerHTML = '<div class="gm-result"><p class="big">Nothing due today.</p>' +
-        '<p class="said">Every word has been reviewed and is waiting for its next turn. Play another game, and the review will fill up again.</p>' +
+      /* the review can be empty because everything is scheduled ahead; Pairs
+         can be empty because a stage has words but no pictures */
+      var isReview = game === 'review';
+      host.innerHTML = '<div class="gm-result"><p class="big">' + (isReview ? 'Nothing due today.' : 'No picture cards at this stage.') + '</p>' +
+        '<p class="said">' + (isReview
+          ? 'Every word has been reviewed and is waiting for its next turn. Play another game, and the review will fill up again.'
+          : 'Pairs is played with pictures, and the units at this stage are words only. Listen, First sound, Build the word and Sentence all work here.') + '</p>' +
         '<div class="gm-actions"><button class="gm-btn gm-btn--main" type="button" data-back>Back to the games</button></div></div>';
       wireBack(host);
       return;

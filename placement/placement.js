@@ -8,6 +8,7 @@
 
   var Items = window.GM_PLACEMENT_ITEMS;
   var Store = window.GMStore;
+  var C = window.GM_CURRICULUM;
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -106,6 +107,7 @@
     $$('[data-pick]', host).forEach(function (b) {
       b.addEventListener('click', function () {
         S.sid = b.getAttribute('data-pick');
+        S.fresh = false;
         var st = Store.get(S.sid);
         S.name = st ? st.name : '';
         renderWho();
@@ -122,7 +124,7 @@
       var name = inp.value.trim();
       if (!name) { inp.focus(); return; }
       var st = Store.add({ name: name, stage: 'F', mode: 'kids', avatar: '🐣' });
-      S.sid = st.id; S.name = st.name;
+      S.sid = st.id; S.name = st.name; S.fresh = true;
       inp.value = '';
       renderWho();
       $('#who-next').disabled = false;
@@ -159,6 +161,12 @@
     $('#intake-back').addEventListener('click', function () { show('who'); });
     $('#intake-start').addEventListener('click', function () {
       if (!(S.age && S.reads)) return;
+      /* a record started here takes the layout its age calls for, so a
+         fourteen-year-old is not handed stars; an existing record is left as
+         she set it */
+      if (S.fresh && S.sid && (S.age === '11-14' || S.age === '15-17' || S.age === '18-25' || S.age === '15+')) {
+        Store.update(S.sid, { mode: 'teens' });
+      }
       startTest();
     });
   }
@@ -446,16 +454,17 @@
       ]
     },
     'b1': {
-      level: 'B1', name: 'Independent user', stage: null,
-      stageLabel: 'Beyond the four stages: B1 material',
+      level: 'B1', name: 'Writing with purpose', stage: '5',
+      stageLabel: 'Stage 6 &middot; Writing with purpose',
       cando: [
         'Understands the main points of clear standard input on familiar matters met at school, work or leisure.',
         'Deals with most situations that arise while travelling where the language is spoken.',
         'Produces simple connected text on familiar topics and gives reasons for an opinion.'
       ],
       next: [
-        'The four stages stop at A2. Move to B1 reading and writing: longer texts, connectors, opinion paragraphs.',
-        'Keep the vocabulary record going; the review still works at this level.',
+        'Stage 6, Writing with purpose: argument and evidence, reported speech, past perfect, essay structure.',
+        'Stage 5, Reading for meaning, is the bridge between A2 and B1 if the B1 reading felt thin.',
+        'Above this, Stage 7, Independent English, runs from B1 to B2: discussion, research, professional writing.',
         'Speaking and writing need a person to mark them: this test does not score those.'
       ]
     }
@@ -539,9 +548,29 @@
   }
 
   /* ---------- finish, save, show ---------- */
+  /* B1 splits by age. A fifteen- to seventeen-year-old belongs in the B1
+     stage; an adult at B1 belongs in the stage that runs from B1 to B2, which
+     is the one written for 18 to 25. Everything else about the level is the
+     same, so only the stage lines change. */
+  function levelInfoFor(code) {
+    var base = LEVEL_INFO[code];
+    if (!base || code !== 'b1' || S.age !== '18-25') return base;
+    var info = {};
+    for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) info[k] = base[k];
+    info.name = 'Independent English';
+    info.stage = '6';
+    info.stageLabel = 'Stage 7 &middot; Independent English';
+    info.next = [
+      'Stage 7, Independent English: discussion, research, professional writing, from B1 to B2.',
+      'If the B1 reading felt thin, Stage 6, Writing with purpose, covers that ground first.',
+      'Speaking and writing need a person to mark them: this test does not score those.'
+    ];
+    return info;
+  }
+
   function finish(res, path) {
     S.done = true;
-    var info = LEVEL_INFO[res.code];
+    var info = levelInfoFor(res.code);
     var minutes = Math.max(1, Math.round((Date.now() - S.startedAt) / 60000));
     var rec = {
       v: 1,
@@ -638,7 +667,13 @@
     });
     var setStage = $('#set-stage');
     if (setStage) setStage.addEventListener('click', function () {
-      Store.update(S.sid, { stage: info.stage });
+      /* the stage and the layout agree: a teenager or an adult is not handed
+         stars, and a child is not handed a score sheet */
+      var payload = { stage: info.stage };
+      var found = null;
+      if (C && C.stages) C.stages.forEach(function (x) { if (x.id === info.stage) found = x; });
+      if (found) payload.mode = found.mode === 'teens' ? 'teens' : 'kids';
+      Store.update(S.sid, payload);
       setStage.textContent = 'Stage set in the register';
       setStage.disabled = true;
     });

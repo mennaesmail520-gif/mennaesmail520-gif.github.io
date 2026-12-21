@@ -14,6 +14,8 @@
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/placement/placement.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="/assets/pwa.js" defer></script>
 </head>
 <body class="is-placement">
 <header class="site-head">
@@ -72,7 +74,8 @@
           <button class="pl-choice" type="button" data-age="4-6">4 to 6</button>
           <button class="pl-choice" type="button" data-age="7-10">7 to 10</button>
           <button class="pl-choice" type="button" data-age="11-14">11 to 14</button>
-          <button class="pl-choice" type="button" data-age="15+">15 and over</button>
+          <button class="pl-choice" type="button" data-age="15-17">15 to 17</button>
+          <button class="pl-choice" type="button" data-age="18-25">18 to 25</button>
         </div>
         <p class="pl-ar" lang="ar" dir="rtl">العمر بيغيّر شكل الاختبار بس، مش مستواه: الطفل الصغير بيشوف صور وألوان، والكبير بيقرأ.</p>
       </div>
@@ -128,6 +131,7 @@
 
 <script src="/games/art.js"></script>
 <script src="/games/emoji-art.js"></script>
+<script src="/games/curriculum.js"></script>
 <script src="/games/store.js"></script>
 <script src="/placement/items.js"></script>
 <script src="/placement/placement.js"></script>
