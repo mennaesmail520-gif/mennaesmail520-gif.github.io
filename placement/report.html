@@ -118,7 +118,7 @@
     ? 'Placement test &middot; picture path'.replace('&middot;', '\u00b7')
     : 'Placement test \u00b7 reading path';
   document.getElementById('rp-sitting').textContent =
-    (rec.age === '4-6' ? 'age 4 to 6' : rec.age === '7-10' ? 'age 7 to 10' : rec.age === '11-14' ? 'age 11 to 14' : rec.age === '15-17' ? 'age 15 to 17' : rec.age === '18-25' ? 'age 18 to 25' : rec.age === '15+' ? 'age 15 and over' : '') +
+    (rec.age === '4-6' ? 'age 4 to 6' : rec.age === '7-10' ? 'age 7 to 10' : rec.age === '11-14' ? 'age 11 to 14' : rec.age === '15+' ? 'age 15 and over' : '') +
     (rec.reads ? ' \u00b7 ' + (rec.reads === 'no' ? 'does not read yet' : rec.reads === 'little' ? 'reads a little' : 'reads easily') : '');
 
   document.getElementById('rp-level').textContent = rec.level || '';
