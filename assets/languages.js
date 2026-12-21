@@ -5,18 +5,14 @@
    putting data-languages on an element; the sentence is written into it when
    the page loads. Nothing is sent anywhere and nothing is stored.
 
-   TODO (Menna): this is the one line to edit. It is the sentence that settles
-   a disagreement between the two pages: the CV said "Arabic, English, Spanish
-   translator" and the home page said "English into Arabic" only. Both facts
-   are kept here, all three languages and the direction, so neither page
-   claims more than the other. Change the wording below and both pages change
-   with it. If you also translate out of Spanish, say so here; if Spanish is a
-   language you studied rather than one you work in, take it out of the first
-   half and leave it in the Languages section of the CV. */
+   Settled by Menna on 21 December 2026: Spanish is a language she studied,
+   not one she works in, so it stays out of the first half and the direction is
+   English into Arabic. To change the wording, edit SENTENCE below and both
+   pages change with it. */
 (function () {
   'use strict';
 
-  var SENTENCE = 'Arabic, English and Spanish; translation from English into Arabic.';
+  var SENTENCE = 'Arabic and English, with Spanish studied at university. Translation from English into Arabic.';
 
   function fill() {
     var nodes = document.querySelectorAll('[data-languages]');
