@@ -4,8 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Placement result — English Pearls</title>
+<meta name="description" content="The placement result sheet: the level and the stage a student starts at, what they can do now, what to work on next, and how the level was decided.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#e9e4d8">
+<link rel="canonical" href="https://mennaesmail520-gif.github.io/placement/report.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Menna Ismail Abdelmoneam Elfiky">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Placement result: the level and the stage to start at">
+<meta property="og:description" content="The placement result sheet: the level and the stage a student starts at, what they can do now, what to work on next, and how the level was decided.">
+<meta property="og:url" content="https://mennaesmail520-gif.github.io/placement/report.html">
+<meta property="og:image" content="https://mennaesmail520-gif.github.io/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
@@ -118,7 +128,7 @@
     ? 'Placement test &middot; picture path'.replace('&middot;', '\u00b7')
     : 'Placement test \u00b7 reading path';
   document.getElementById('rp-sitting').textContent =
-    (rec.age === '4-6' ? 'age 4 to 6' : rec.age === '7-10' ? 'age 7 to 10' : rec.age === '11-14' ? 'age 11 to 14' : rec.age === '15+' ? 'age 15 and over' : '') +
+    (rec.age === '4-6' ? 'age 4 to 6' : rec.age === '7-10' ? 'age 7 to 10' : rec.age === '11-14' ? 'age 11 to 14' : rec.age === '15-17' ? 'age 15 to 17' : rec.age === '18-25' ? 'age 18 to 25' : rec.age === '15+' ? 'age 15 and over' : '') +
     (rec.reads ? ' \u00b7 ' + (rec.reads === 'no' ? 'does not read yet' : rec.reads === 'little' ? 'reads a little' : 'reads easily') : '');
 
   document.getElementById('rp-level').textContent = rec.level || '';
