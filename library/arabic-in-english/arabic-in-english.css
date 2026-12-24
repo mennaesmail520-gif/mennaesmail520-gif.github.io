@@ -1,0 +1,292 @@
+/* Arabic in English: the recent layer — the Library's paper, hairline and
+   purple, with the cards this page needs. The tokens come from the Library
+   bundle (.cs-page) and from /assets/style.css; nothing here is new colour. */
+
+.library-main { background: #f7f4ec; min-height: 60vh; padding-bottom: 8px; }
+
+.aie-page {
+    background: #fcfaf3;
+    color: #241d1d;
+    max-width: 1000px;
+    margin: 26px auto 56px;
+    padding: 34px 40px 48px;
+    border: 1px solid #e2dbca;
+    border-radius: 3px;
+    --ds-font-display: var(--font-display);
+    --ds-font-text: var(--font-text);
+    --ds-hairline: #d9d2c0;
+    --ds-ink: #17141f;
+}
+
+.aie-back { margin: 22px auto -12px; max-width: 1000px; padding: 0 4px; font-size: 14px; letter-spacing: .02em; }
+.aie-back a { color: var(--cs-accent-ink); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.aie-back a:hover { color: var(--cs-ink); }
+
+/* ---- opener ---- */
+.aie-intro h1 {
+    margin: 0;
+    font: 400 clamp(26px, 4vw, 32px)/1.12 var(--font-display);
+    letter-spacing: -.025em;
+    color: var(--ds-ink);
+}
+.aie-standfirst { margin: 12px 0 0; max-width: 64ch; font-size: 16.5px; line-height: 1.55; color: var(--cs-secondary); }
+
+.aie-block { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.aie-block p { margin: 0; max-width: 68ch; font-size: 16px; line-height: 1.62; }
+.aie-block p + p { margin-top: 0; }
+
+.aie-h2 {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font: 400 clamp(20px, 3vw, 25px)/1.15 var(--font-display);
+    letter-spacing: -.02em;
+    color: var(--ds-ink);
+}
+.aie-howto { padding: 14px 16px; border: 1px solid var(--ds-hairline); border-radius: 10px; background: #fff; max-width: 70ch; }
+.aie-howto strong { font-weight: 600; color: var(--cs-accent-ink); }
+
+/* ---- at a glance ---- */
+.aie-toc { display: flex; flex-direction: column; gap: 12px; }
+.aie-toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.aie-toc-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 9px 0; border-top: 1px solid var(--ds-hairline); }
+.aie-toc-list li:last-child { border-bottom: 1px solid var(--ds-hairline); }
+.aie-toc-n { min-width: 22px; font: 500 11px/1 var(--font-text); letter-spacing: .08em; color: var(--cs-secondary); }
+.aie-toc-list a { font: 600 15px/1.3 var(--font-text); color: var(--cs-accent-ink); text-decoration: none; }
+.aie-toc-list a:hover { color: var(--cs-ink); text-decoration: underline; text-underline-offset: 3px; }
+.aie-toc-c { font-size: 13px; color: var(--cs-secondary); }
+.aie-toc-note { font-size: 14px; color: var(--cs-secondary); }
+.aie-toc-note a { color: var(--cs-accent-ink); text-underline-offset: 3px; }
+
+/* ---- the thirty-three cards ---- */
+.aie-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.aie-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 20px 20px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 12px;
+    background: #fff;
+    scroll-margin-top: 96px;
+}
+.aie-card-top { display: flex; align-items: baseline; gap: 10px; }
+.aie-n { font: 500 11px/1 var(--font-text); letter-spacing: .1em; color: var(--cs-secondary); }
+.aie-word {
+    margin: 0;
+    font: 600 clamp(19px, 2.4vw, 22px)/1.2 var(--font-display);
+    letter-spacing: -.015em;
+    color: var(--ds-ink);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+}
+.aie-pos {
+    font: 600 10px/1 var(--font-text);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--cs-secondary);
+    border: 1px solid var(--ds-hairline);
+    border-radius: 999px;
+    padding: 4px 7px 3px;
+    background: #fff;
+    white-space: nowrap;
+}
+
+.aie-ar-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0; }
+.aie-ar {
+    font-family: var(--font-arabic);
+    font-size: 1.62rem;
+    line-height: 1.5;
+    color: var(--ds-ink);
+    unicode-bidi: isolate;
+    direction: rtl;
+}
+.aie-tr { font-size: 14.5px; letter-spacing: .01em; color: var(--cs-secondary); font-style: italic; }
+
+.aie-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.aie-meta > div { display: flex; align-items: baseline; gap: 6px; }
+.aie-meta dt {
+    font: 600 10px/1 var(--font-text);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--cs-secondary);
+    white-space: nowrap;
+}
+.aie-meta dd { margin: 0; font-size: 14px; line-height: 1.4; color: var(--cs-ink); }
+.aie-sense { color: var(--cs-accent-ink); }
+
+.aie-body, .aie-eg, .aie-src { margin: 0; font-size: 15.5px; line-height: 1.6; }
+.aie-label {
+    font: 600 11px/1 var(--font-text);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--cs-accent-ink);
+    margin-inline-end: 4px;
+}
+.aie-eg {
+    padding-inline-start: 12px;
+    border-inline-start: 2px solid var(--cs-accent-line);
+    font-family: var(--font-read);
+    font-size: 16px;
+    color: #3c3946;
+}
+.aie-eg em { font-style: italic; }
+.aie-src { font-size: 14px; color: var(--cs-secondary); }
+.aie-src a { color: var(--cs-accent-ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.aie-src a:hover { color: var(--cs-ink); }
+
+.aie-note {
+    margin: 2px 0 0;
+    padding: 12px 14px;
+    border: 1px solid var(--cs-accent-line);
+    border-radius: 10px;
+    background: var(--cs-accent-wash);
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--cs-ink);
+}
+.aie-note-t {
+    display: block;
+    margin-bottom: 5px;
+    font: 600 10px/1 var(--font-text);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--cs-accent-ink);
+}
+
+/* ---- the twenty-four older words: a block of their own ---- */
+.aie-appendix {
+    margin-top: 8px;
+    padding: 22px 22px 24px;
+    border: 1px solid #d8cdb4;
+    border-left: 4px solid #b8a67c;
+    border-radius: 10px;
+    background: #f7f1e2;
+    gap: 14px;
+}
+.aie-part-line { font-size: 15px; line-height: 1.6; color: #4a4133; max-width: 68ch; }
+.aie-old-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.aie-old {
+    padding: 12px 0;
+    border-top: 1px solid #ded3ba;
+    min-width: 0;
+}
+.aie-old-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; }
+.aie-old-w { font: 600 16px/1.3 var(--font-text); color: #241d1d; }
+.aie-old .aie-ar { font-size: 1.4rem; }
+.aie-old-date {
+    font: 600 11px/1 var(--font-text);
+    letter-spacing: .06em;
+    color: #4a4133;
+    border: 1px solid #cdbf9f;
+    border-radius: 999px;
+    padding: 3px 7px 2px;
+    background: #fffdf6;
+    white-space: nowrap;
+}
+.aie-old-note { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: #4a4133; }
+.aie-old-src { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: #6a5327; }
+.aie-old-src a { color: #6a5327; text-underline-offset: 3px; }
+.aie-old-src a:hover { color: #241d1d; }
+.aie-counts {
+    margin: 4px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid #ded3ba;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #4a4133;
+}
+
+/* ---- sources ---- */
+.aie-src-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.aie-src-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 12px;
+    background: #fff;
+}
+.aie-src-card h3 { margin: 0; font: 600 16px/1.3 var(--font-text); color: var(--ds-ink); }
+.aie-src-use { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--cs-secondary); }
+.aie-src-card a { margin-top: auto; font-size: 13.5px; color: var(--cs-accent-ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.aie-src-card a:hover { color: var(--cs-ink); }
+.aie-further {
+    margin-top: 4px;
+    padding: 16px 18px;
+    border: 1px dashed #cdbf9f;
+    border-radius: 10px;
+    background: #fffdf6;
+}
+.aie-further h3 { margin: 0 0 6px; font: 600 11px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: #6a5327; }
+.aie-further p { margin: 0; max-width: 68ch; font-size: 15px; line-height: 1.6; color: #3b3527; }
+
+/* ---- the Arabic summary, for her to check ---- */
+.aie-ar-block {
+    margin-top: 8px;
+    padding: 20px 22px 24px;
+    border: 1px solid #d8cdb4;
+    border-radius: 10px;
+    background: #fbf7ec;
+    gap: 12px;
+}
+.aie-review {
+    align-self: flex-start;
+    margin: 0;
+    padding: 5px 9px;
+    border: 1px dashed #a8862f;
+    border-radius: 5px;
+    background: #fff6dd;
+    font: 700 11px/1 var(--font-text);
+    letter-spacing: .16em;
+    color: #7a5a12;
+}
+.aie-ar-title {
+    margin: 0;
+    font-family: var(--font-arabic);
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: #241d1d;
+}
+.aie-ar-body { display: flex; flex-direction: column; gap: 10px; }
+.aie-ar-h {
+    margin: 10px 0 0;
+    font-family: var(--font-arabic);
+    font-size: 1.16rem;
+    font-weight: 700;
+    line-height: 1.7;
+    color: #241d1d;
+}
+.aie-ar-h:first-child { margin-top: 0; }
+.aie-ar-body p {
+    margin: 0;
+    max-width: 70ch;
+    font-family: var(--font-arabic);
+    font-size: 1.1rem;
+    line-height: 2;
+    color: #2c2620;
+}
+.aie-ar-body strong { font-weight: 700; color: #6a5327; }
+.aie-ar-body bdi { font-family: var(--font-text); font-size: .92em; color: #3b3527; }
+
+@media (max-width: 720px) {
+    .aie-page { margin: 14px 10px 40px; padding: 22px 16px 34px; }
+    .aie-back { margin: 16px auto -6px; padding: 0 14px; }
+    .aie-old-list, .aie-src-list { grid-template-columns: minmax(0, 1fr); }
+    .aie-appendix, .aie-ar-block { padding: 16px 14px 18px; }
+    .aie-card { padding: 16px 14px 18px; }
+    .aie-meta { gap: 4px 16px; }
+    .aie-ar { font-size: 1.5rem; }
+    .aie-ar-body p { font-size: 1.05rem; line-height: 1.95; }
+}
+
+@media print {
+    .aie-page { border-color: #cfc7b4; }
+    .aie-card, .aie-old, .aie-src-card, .aie-note { break-inside: avoid; }
+    .aie-pos, .aie-old-date { border-color: #999; }
+    .aie-review { border-color: #999; }
+}
