@@ -1,0 +1,55 @@
+/* ============================================================
+   Menna Ismail — the portfolio page
+   Only what the page needs: a head, a grid of project cards,
+   and the credential rows. Everything else is /assets/style.css.
+   ============================================================ */
+
+/* ---------- head ---------- */
+.pf-head{
+  max-width:var(--shell);margin-inline:auto;
+  padding:clamp(26px,4.6vh,52px) var(--gutter) clamp(6px,2vh,16px);
+}
+.pf-kicker{
+  font-family:var(--font-text);font-size:.67rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--purple-soft);margin:0 0 14px;
+}
+.pf-title{font-size:clamp(1.85rem,4.2vw,2.9rem);line-height:1.05;letter-spacing:-.032em;max-width:30ch}
+.pf-lede{
+  font-family:var(--font-read);font-size:clamp(1.02rem,1.9vw,1.16rem);line-height:1.62;
+  color:var(--text-2);max-width:62ch;margin:1.1em 0 0;
+}
+.pf-facts{
+  list-style:none;display:flex;flex-wrap:wrap;gap:12px 38px;
+  margin:clamp(20px,3.2vh,30px) 0 0;padding:18px 0 0;border-top:1px solid var(--line);
+}
+.pf-facts li{display:grid;gap:3px}
+.pf-facts span{
+  font-family:var(--font-text);font-size:.6rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text-3);
+}
+.pf-facts b{font-family:var(--font-text);font-size:.82rem;font-weight:500;color:var(--text);letter-spacing:.01em}
+
+/* ---------- projects: the site's own door cards, two to a row ---------- */
+/* the section body keeps its 64ch measure for prose; the grid takes the full column */
+.pf-wide{max-width:none}
+.pf-grid{display:grid;gap:12px;margin:1.5em 0 .4em}
+@media (min-width:820px){.pf-grid{grid-template-columns:1fr 1fr;align-items:stretch}}
+.pf-grid .door{margin:0;align-items:start}
+.pf-grid .door .arw{margin-top:.3em}
+
+/* ---------- credentials ---------- */
+.pf-cred{list-style:none;margin:0 0 1.2em;padding:0}
+.pf-cred li{
+  display:grid;gap:5px;border-top:1px solid var(--line-soft);padding:15px 0 8px;
+}
+.pf-cred li:first-child{border-top:0;padding-top:2px}
+.pf-cred-what{color:var(--text-2)}
+.pf-cred-what b{color:var(--text);font-weight:600}
+.pf-cred-when{
+  font-family:var(--font-text);font-size:.72rem;letter-spacing:.09em;color:var(--text-3);
+  font-variant-numeric:tabular-nums;
+}
+@media (min-width:640px){
+  .pf-cred li{grid-template-columns:1fr auto;gap:6px 26px;align-items:baseline}
+  .pf-cred-when{text-align:right;white-space:nowrap}
+}

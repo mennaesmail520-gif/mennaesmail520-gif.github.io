@@ -7,7 +7,7 @@
    files are kept, never the whole dictionary.
    ============================================================ */
 
-var VERSION = 'menna-2026-12-24a';
+var VERSION = 'menna-2026-12-24b';
 var SHELL = 'shell-' + VERSION;
 var PAGES = 'pages-' + VERSION;
 var ASSETS = 'assets-' + VERSION;
@@ -38,7 +38,9 @@ var PRECACHE = [
   '/translation/samples/',
   '/translation/quote/',
   '/library/arabic-in-english/',
-  '/library/arabic-in-english/arabic-in-english.css'
+  '/library/arabic-in-english/arabic-in-english.css',
+  '/portfolio/',
+  '/portfolio/portfolio.css'
 ];
 
 var NET_TIMEOUT = 4500;      /* a page waits this long for the network, then the cache answers */
