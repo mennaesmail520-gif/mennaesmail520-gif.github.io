@@ -1,0 +1,294 @@
+/* ============================================================
+   Menna Ismail — Egypt · مصر
+   The Library's paper page, carried one step further: two
+   languages side by side, the English set in the site's reading
+   face and the Arabic in Amiri, each one its own text.
+   Nothing here loads a font, a script or a picture: every mark
+   on these pages is type or a drawing made of lines.
+   ============================================================ */
+
+/* ---------- the sheet ---------- */
+.eg-card{
+  max-width:1000px;
+  margin:clamp(14px,3vw,36px) auto clamp(28px,5vw,64px);
+  padding:clamp(20px,4vw,46px) clamp(16px,4.4vw,52px) clamp(28px,5vw,52px);
+  background:var(--sheet);
+  color:#17141f;
+  border:1px solid rgb(255 255 255 / .07);
+  border-radius:14px;
+  box-shadow:0 1px 0 rgb(255 255 255 / .06) inset,0 40px 120px -50px rgb(0 0 0 / .95),0 0 0 1px rgb(124 99 232 / .08);
+}
+
+/* ---------- the way back ---------- */
+.eg-crumb{
+  font-family:var(--font-text);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  color:#7d7988;margin:0 0 clamp(16px,3vw,26px);
+}
+.eg-crumb a{color:#4a35b8;text-decoration:none;border-bottom:1px solid rgb(110 85 219 / .35);padding-bottom:1px}
+.eg-crumb a:hover,.eg-crumb a:focus-visible{color:#17141f;border-bottom-color:#17141f}
+.eg-crumb .sep{color:#b3aca0;margin:0 .55em}
+
+/* ---------- the head ---------- */
+.eg-head{margin:0 0 clamp(20px,3.4vw,32px)}
+.eg-kicker{
+  font-family:var(--font-text);font-size:.65rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:#4a35b8;margin:0 0 12px;
+}
+.eg-title{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.02;letter-spacing:-.035em;
+  margin:0;color:#17141f;
+}
+.eg-title-ar{
+  font-family:var(--font-arabic);font-weight:400;direction:rtl;unicode-bidi:isolate;
+  font-size:clamp(1.45rem,3.6vw,2.1rem);line-height:1.5;letter-spacing:0;
+  color:#4a35b8;margin:.35em 0 0;
+}
+.eg-lede{
+  font-family:var(--font-read);font-size:clamp(1rem,2.1vw,1.14rem);line-height:1.62;
+  color:#3c3946;max-width:60ch;margin:1em 0 0;
+}
+
+/* ---------- contents ---------- */
+.eg-toc{
+  border-top:1px solid #d9d2c0;border-bottom:1px solid #d9d2c0;
+  padding:14px 0;margin:0 0 clamp(22px,3.6vw,36px);
+  display:flex;flex-wrap:wrap;gap:8px 22px;
+}
+.eg-toc a{
+  font-family:var(--font-text);font-size:.73rem;letter-spacing:.04em;color:#3c3946;
+  text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;
+}
+.eg-toc a:hover,.eg-toc a:focus-visible{color:#17141f;border-bottom-color:#6e55db}
+.eg-toc .eg-toc-n{color:#4a35b8;font-variant-numeric:tabular-nums;margin-inline-end:.45em}
+
+/* ---------- sections ---------- */
+.eg-sec{
+  padding:clamp(20px,3.4vw,34px) 0 clamp(6px,1.4vw,12px);
+  border-top:1px solid #d9d2c0;
+  scroll-margin-top:84px;
+}
+.eg-sec:first-of-type{border-top:0;padding-top:0}
+.eg-sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}
+.eg-sec-n{
+  font-family:var(--font-text);font-size:.64rem;font-weight:600;letter-spacing:.16em;
+  color:#4a35b8;font-variant-numeric:tabular-nums;flex:none;
+}
+.eg-sec h2{
+  font-family:var(--font-display);font-weight:400;font-size:clamp(1.3rem,2.9vw,1.7rem);
+  line-height:1.14;letter-spacing:-.025em;color:#17141f;margin:0;
+}
+.eg-sec h3{
+  font-family:var(--font-display);font-weight:400;font-size:1.06rem;letter-spacing:-.015em;
+  color:#17141f;margin:1.5em 0 .35em;
+}
+.eg-sec p,.eg-sec li{font-family:var(--font-read);font-size:1.02rem;line-height:1.68;color:#2b2733}
+.eg-sec p{margin:0 0 .95em;max-width:64ch}
+.eg-sec ul,.eg-sec ol{margin:0 0 1em;padding-inline-start:1.15em;max-width:64ch}
+.eg-sec li{margin-bottom:.4em}
+.eg-sec a{color:#4a35b8;border-bottom:1px solid rgb(110 85 219 / .32);text-decoration:none}
+.eg-sec a:hover,.eg-sec a:focus-visible{color:#17141f;border-bottom-color:#17141f}
+.eg-sec strong{font-weight:600;color:#17141f}
+.eg-sec em{font-style:italic}
+
+/* the English text keeps its measure; a heading may sit beside a short note */
+.eg-note{
+  font-family:var(--font-text);font-size:.82rem;line-height:1.6;color:#67626f;
+  max-width:58ch;margin:.2em 0 1.2em;
+}
+
+/* ---------- Arabic ---------- */
+/* One rule for every Arabic block: right to left, its own face, its own
+   measure. It is not a gloss under the English; it is the same page in
+   Arabic, so it gets room to breathe and the site's purple as a margin. */
+.eg-ar{
+  direction:rtl;unicode-bidi:isolate;text-align:right;
+  font-family:var(--font-arabic);font-size:1.16rem;line-height:2.02;
+  color:#241f2e;
+  margin:0 0 1.5em;
+  padding-inline-start:16px;
+  border-inline-start:2px solid rgb(110 85 219 / .34);
+  max-width:60ch;
+}
+.eg-ar p{font-family:inherit;font-size:inherit;line-height:inherit;margin:0 0 .85em;max-width:none}
+.eg-ar p:last-child{margin-bottom:0}
+.eg-ar h3,.eg-ar h4{
+  font-family:var(--font-arabic);font-weight:700;font-size:1.22rem;line-height:1.7;
+  color:#17141f;margin:0 0 .5em;letter-spacing:0;
+}
+.eg-ar ul,.eg-ar ol{padding-inline-start:1.1em;padding-inline-end:0;margin:0 0 .85em;max-width:none}
+.eg-ar li{margin-bottom:.35em}
+.eg-ar a{color:#4a35b8;border-bottom:1px solid rgb(110 85 219 / .32);text-decoration:none}
+.eg-ar strong{font-weight:700;color:#17141f}
+.eg-ar em{font-style:normal;color:#4a35b8}
+.eg-ar .eg-lat{font-family:var(--font-read);font-size:.95rem;direction:ltr;unicode-bidi:isolate;display:inline-block;color:#3c3946}
+
+/* Arabic inside an English line: isolated, so the line around it does not
+   flip, and set in the Arabic face at the size of the English around it. */
+.eg-ia{
+  font-family:var(--font-arabic);font-size:1.1em;line-height:1.6;
+  direction:rtl;unicode-bidi:isolate;color:#3a3446;
+  white-space:nowrap;
+}
+
+/* ---------- the pair: English, then the same page in Arabic ---------- */
+.eg-pair{margin:0 0 1.2em}
+.eg-pair > *:last-child{margin-bottom:0}
+
+/* ---------- facts under a title ---------- */
+.eg-facts{
+  list-style:none;display:flex;flex-wrap:wrap;gap:10px 34px;
+  margin:1.2em 0 0;padding:14px 0 0;border-top:1px solid #d9d2c0;
+}
+.eg-facts li{display:grid;gap:2px}
+.eg-facts span{
+  font-family:var(--font-text);font-size:.6rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:#7d7988;
+}
+.eg-facts b{font-family:var(--font-text);font-size:.8rem;font-weight:500;color:#2b2733;letter-spacing:.01em}
+
+/* ---------- the four doors on the hub ---------- */
+.eg-doors{display:grid;gap:12px;margin:1.6em 0 .6em}
+@media (min-width:760px){.eg-doors{grid-template-columns:1fr 1fr}}
+.eg-door{
+  display:grid;gap:6px;border:1px solid #d9d2c0;border-radius:10px;background:#f6f2e7;
+  padding:18px 18px 16px;color:#17141f;text-decoration:none;
+  transition:border-color .3s var(--ease),background .3s var(--ease),transform .3s var(--ease);
+}
+.eg-door:hover,.eg-door:focus-visible{background:#fbf8f0;border-color:#c3b9a4;color:#17141f;transform:translateY(-2px)}
+.eg-door .k{
+  font-family:var(--font-text);font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#4a35b8;
+}
+.eg-door .t{font-family:var(--font-display);font-size:1.16rem;line-height:1.22;letter-spacing:-.02em}
+.eg-door .ta{font-family:var(--font-arabic);font-size:1.02rem;line-height:1.6;color:#4a35b8;direction:rtl;unicode-bidi:isolate;text-align:right}
+.eg-door .l{font-family:var(--font-read);font-size:.94rem;line-height:1.55;color:#5b5666}
+
+/* ---------- a region: name, what it is, what you go for ---------- */
+.eg-region{
+  border-top:1px solid #ddd6c6;padding:clamp(16px,2.6vw,24px) 0 6px;
+}
+.eg-region:first-of-type{border-top:0;padding-top:0}
+.eg-region-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 6px}
+.eg-region-name{
+  font-family:var(--font-display);font-weight:400;font-size:clamp(1.16rem,2.4vw,1.34rem);
+  letter-spacing:-.02em;color:#17141f;margin:0;
+}
+.eg-region-ar{font-family:var(--font-arabic);font-size:1.1rem;color:#4a35b8;direction:rtl;unicode-bidi:isolate;margin:0}
+.eg-region-rows{display:grid;gap:7px;margin:.4em 0 1.1em;max-width:66ch}
+.eg-row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 14px;align-items:baseline}
+@media (max-width:520px){.eg-row{grid-template-columns:1fr;gap:1px}}
+.eg-row dt{
+  font-family:var(--font-text);font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7d7988;
+  padding-top:.25em;
+}
+.eg-row dd{margin:0;font-family:var(--font-read);font-size:1rem;line-height:1.6;color:#2b2733}
+.eg-row--note dd{color:#3c3946}
+
+/* ---------- a table ---------- */
+.eg-table-wrap{overflow-x:auto;margin:0 0 1.3em;border:1px solid #ddd6c6;border-radius:8px;background:#f8f4ea}
+.eg-table{
+  border-collapse:collapse;width:100%;min-width:34em;
+  font-family:var(--font-text);font-size:.83rem;color:#2b2733;
+}
+.eg-table caption{
+  caption-side:top;text-align:left;padding:10px 12px 8px;
+  font-family:var(--font-text);font-size:.66rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#67626f;
+}
+.eg-table th,.eg-table td{padding:7px 12px;text-align:left;border-top:1px solid #e2dbcb;vertical-align:top}
+.eg-table thead th{
+  font-size:.62rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#67626f;
+  border-top:0;background:#f1ece0;white-space:nowrap;
+}
+.eg-table tbody th{font-weight:500;color:#17141f;white-space:nowrap}
+.eg-table td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.eg-table tr.is-best td,.eg-table tr.is-best th{background:rgb(110 85 219 / .07)}
+.eg-table .eg-ia{font-size:1.02rem}
+
+/* ---------- phrasebook and word rows ---------- */
+.eg-phrase{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 18px;
+  padding:11px 0;border-top:1px solid #e2dbcb;
+}
+.eg-phrase:first-of-type{border-top:0}
+.eg-phrase .en{font-family:var(--font-read);font-size:1rem;color:#17141f}
+.eg-phrase .en small{display:block;font-family:var(--font-text);font-size:.76rem;color:#67626f;margin-top:2px}
+.eg-phrase .ar{
+  font-family:var(--font-arabic);font-size:1.14rem;line-height:1.7;color:#241f2e;
+  direction:rtl;unicode-bidi:isolate;text-align:right;
+}
+.eg-phrase .ar small{display:block;font-family:var(--font-text);font-size:.74rem;color:#67626f;direction:ltr;unicode-bidi:isolate;text-align:left;margin-top:2px}
+@media (max-width:520px){
+  .eg-phrase{grid-template-columns:1fr;gap:3px}
+  .eg-phrase .ar{text-align:right}
+}
+
+/* ---------- the signs ---------- */
+.eg-signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:10px;margin:0 0 1.4em}
+.eg-sign{
+  border:1px solid #ddd6c6;border-radius:10px;background:#f8f4ea;
+  padding:12px 12px 11px;display:grid;gap:3px;justify-items:center;text-align:center;
+}
+.eg-sign svg{width:52px;height:52px;fill:none;stroke:#17141f;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.eg-sign .code{
+  font-family:var(--font-text);font-size:.58rem;font-weight:600;letter-spacing:.14em;color:#4a35b8;
+}
+.eg-sign .val{font-family:var(--font-display);font-size:1.02rem;color:#17141f;line-height:1.2}
+.eg-sign .nm{font-family:var(--font-text);font-size:.72rem;line-height:1.4;color:#5b5666}
+.eg-sign .nm .eg-ia{font-size:1rem;display:block;margin-top:2px}
+
+/* ---------- a quiet panel: the honest note, the disputed claim ---------- */
+.eg-panel{
+  border:1px solid #d9d2c0;border-radius:10px;background:#f6f2e7;
+  padding:16px 18px;margin:0 0 1.4em;max-width:66ch;
+}
+.eg-panel .eg-panel-k{
+  font-family:var(--font-text);font-size:.62rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  color:#4a35b8;margin:0 0 7px;
+}
+.eg-panel p:last-child{margin-bottom:0}
+.eg-panel--warn{background:#f8f1e4;border-color:#d8c8a6}
+.eg-panel--warn .eg-panel-k{color:#8a5a13}
+
+/* ---------- sources at the foot of a page ---------- */
+.eg-sources{
+  margin-top:clamp(22px,4vw,36px);border-top:1px solid #d9d2c0;padding-top:16px;
+}
+.eg-sources h2{
+  font-family:var(--font-text);font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:#67626f;margin:0 0 10px;
+}
+.eg-sources ol{margin:0;padding-inline-start:1.2em;max-width:70ch}
+.eg-sources li{
+  font-family:var(--font-text);font-size:.8rem;line-height:1.6;color:#5b5666;margin-bottom:.45em;
+}
+.eg-sources a{color:#4a35b8;text-decoration:none;border-bottom:1px solid rgb(110 85 219 / .3);word-break:break-word}
+.eg-sources a:hover{color:#17141f;border-bottom-color:#17141f}
+.eg-sources .eg-sources-ar{
+  font-family:var(--font-arabic);font-size:1rem;line-height:1.9;color:#3a3446;
+  direction:rtl;unicode-bidi:isolate;text-align:right;margin:.9em 0 0;
+}
+
+/* ---------- page foot: where to go next ---------- */
+.eg-next{
+  display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;
+  margin-top:clamp(22px,4vw,34px);padding-top:16px;border-top:1px solid #d9d2c0;
+}
+.eg-next a{
+  font-family:var(--font-text);font-size:.72rem;letter-spacing:.06em;color:#4a35b8;text-decoration:none;
+  border-bottom:1px solid rgb(110 85 219 / .32);padding-bottom:1px;
+}
+.eg-next a:hover,.eg-next a:focus-visible{color:#17141f;border-bottom-color:#17141f}
+
+/* ---------- a drawn rule, no pictures ---------- */
+.eg-rule{display:block;width:100%;height:14px;margin:clamp(14px,2.6vw,24px) 0}
+.eg-rule line,.eg-rule path{stroke:#c9bfa9;stroke-width:1}
+
+/* ---------- print ---------- */
+@media print{
+  .eg-card{box-shadow:none;border:0;margin:0;padding:0;max-width:none;background:#fff}
+  .eg-ar{border-inline-start-color:#bbb}
+  .eg-door,.eg-sign,.eg-panel,.eg-table-wrap{break-inside:avoid}
+  .eg-sec{break-inside:auto}
+}
+
+/* ---------- the phrasebook wrapper ---------- */
+.eg-pb{border-top:1px solid #ddd6c6;margin:0 0 1.2em}
